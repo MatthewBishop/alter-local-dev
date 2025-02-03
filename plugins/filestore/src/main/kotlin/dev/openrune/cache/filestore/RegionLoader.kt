@@ -2,6 +2,7 @@ package dev.openrune.cache.filestore
 
 import dev.openrune.cache.CacheManager
 import dev.openrune.cache.filestore.buffer.BufferReader
+import dev.openrune.cache.filestore.map.SimpleMapDefinition
 
 class TileData {
     var height = 0
@@ -34,6 +35,53 @@ fun loadLocations(b: ByteArray, fn: (LocationData) -> Unit) {
             fn.invoke(LocationData(id, type, orientation, localX, localY, height))
         }
     }
+}
+
+fun decodeMap(b: ByteArray, after208: Boolean = CacheManager.revisionIsOrAfter(209)): SimpleMapDefinition {
+    val def = SimpleMapDefinition()
+    val buf = BufferReader(b)
+    for (level in 0 until 4) {
+        for (x in 0 until 64) {
+            for (z in 0 until 64) {
+                while (true) {
+                    val attribute = if (after208) buf.readUnsignedShort() else buf.readUnsignedByte()
+                    if (attribute == 0) {
+                        break
+                    }
+                    if (attribute == 1) {
+                        buf.readUnsignedByte()
+                        break
+                    }
+                    if (attribute <= 49) {
+                        val overlayId = if (after208) buf.readShort() else buf.readByte()
+                        if (overlayId != 0) {
+                            def[x, z, level] = SimpleMapDefinition.COLOURED
+                        }
+                    } else if (attribute <= 81) {
+                        val setting = (attribute - 49)
+                        if ((setting and SimpleMapDefinition.BLOCK_MAP_SQUARE) != 0) {
+                            def[x, z, level] = SimpleMapDefinition.BLOCK_MAP_SQUARE
+                        }
+                        if ((setting and SimpleMapDefinition.LINK_BELOW) != 0) {
+                            def[x, z, level] = SimpleMapDefinition.LINK_BELOW
+                            if (level == 1) {
+                                def[x, z, 0] = SimpleMapDefinition.BRIDGE
+                            }
+                        }
+                        if ((setting and SimpleMapDefinition.REMOVE_ROOFS) != 0) {
+                            def[x, z, level] = SimpleMapDefinition.REMOVE_ROOFS
+                        }
+                    } else {
+                        val underlayId = (attribute - 81)
+                        if (underlayId != 0) {
+                            def[x, z, level] = SimpleMapDefinition.COLOURED
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return def
 }
 
 fun loadTerrain(b: ByteArray, after208: Boolean = CacheManager.revisionIsOrAfter(209)): Array<Array<Array<TileData>>> {

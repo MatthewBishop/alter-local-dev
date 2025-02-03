@@ -8,9 +8,6 @@ import org.rsmod.routefinder.loc.LocShapeConstants
 
 fun CollisionFlagMap.isClipped(tile: Tile): Boolean = get(tile) != 0
 const val WALL_DIAGONAL = LocShapeConstants.WALL_DIAGONAL;
-const val BLOCKED_TILE = 0x1
-const val BRIDGE_TILE = 0x2
-const val ROOF_TILE = 0x4
 
 /**
  * Casts a line using Bresenham's Line Algorithm with point A [start] and
