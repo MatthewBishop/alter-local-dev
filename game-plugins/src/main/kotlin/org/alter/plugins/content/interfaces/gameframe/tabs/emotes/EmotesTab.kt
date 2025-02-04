@@ -1,7 +1,6 @@
 package org.alter.plugins.content.interfaces.emotes
 
 import org.alter.api.EquipmentType
-import org.alter.api.cfg.Varbit
 import org.alter.api.ext.*
 import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.TaskPriority
@@ -14,32 +13,32 @@ object EmotesTab {
     const val COMPONENT_ID = 216
 
     fun unlockAll(p: Player) {
-        p.setVarbit(Varbit.GOBLIN_EMOTES_VARBIT, 7)
-        p.setVarbit(Varbit.GLASS_BOX_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.CLIMB_ROPE_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.LEAN_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.GLASS_WALL_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.IDEA_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.STAMP_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.FLAP_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.SLAP_HEAD_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.ZOMBIE_WALK_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.ZOMBIE_DANCE_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.SCARED_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.RABBIT_HOP_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.EXERCISE_EMOTES, 1)
-        p.setVarbit(Varbit.ZOMBIE_HAND_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.HYPERMOBILE_DRINKER_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.SKILLCAPE_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.AIR_GUITAR_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.URI_TRANSFORM_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.SMOOTH_DANCE_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.CRAZY_DANCE_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.PREMIER_SHIELD_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.EXPLORE_VARBIT, 1)
-        p.setVarbit(Varbit.FLEX_EMOTE_VARBIT, 1)
-        p.setVarbit(Varbit.RELIC_UNLOCKED_EMOTE_VARBIT, 9)
-        p.setVarbit(Varbit.PARTY_EMOTE_VARBIT, 1)
+        p.setVarbit(532, 7)
+        p.setVarbit(1368, 1)
+        p.setVarbit(1369, 1)
+        p.setVarbit(1370, 1)
+        p.setVarbit(1367, 1)
+        p.setVarbit(2311, 1)
+        p.setVarbit(2312, 1)
+        p.setVarbit(2309, 1)
+        p.setVarbit(2310, 1)
+        p.setVarbit(1921, 1)
+        p.setVarbit(1920, 1)
+        p.setVarbit(1371, 1)
+        p.setVarbit(2055, 1)
+        p.setVarbit(4732, 1)
+        p.setVarbit(1000, 1)
+        p.setVarbit(4802, 1)
+        p.setVarbit(4797, 1)
+        p.setVarbit(4673, 1)
+        p.setVarbit(5104, 1)
+        p.setVarbit(5597, 1)
+        p.setVarbit(5598, 1)
+        p.setVarbit(6041, 1)
+        p.setVarbit(10115, 1)
+        p.setVarbit(12062, 1)
+        p.setVarbit(11757, 9)
+        p.setVarbit(6550, 1)
     }
 
     fun performEmote(

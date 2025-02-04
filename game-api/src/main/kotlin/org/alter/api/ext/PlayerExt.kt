@@ -15,8 +15,6 @@ import net.rsprot.protocol.game.outgoing.varp.VarpLarge
 import net.rsprot.protocol.game.outgoing.varp.VarpSmall
 import org.alter.api.*
 import org.alter.api.cfg.Song
-import org.alter.api.cfg.Varbit
-import org.alter.api.cfg.Varp
 import org.alter.game.model.World
 import org.alter.game.model.attr.CHANGE_LOGGING
 import org.alter.game.model.attr.COMBAT_TARGET_FOCUS_ATTR
@@ -33,7 +31,6 @@ import org.alter.rscm.RSCM.getRSCM
 import org.alter.game.model.timer.SKULL_ICON_DURATION_TIMER
 import org.alter.game.rsprot.RsModIndexedObjectProvider
 import org.alter.game.rsprot.RsModObjectProvider
-import org.alter.rscm.RSCM
 import kotlin.math.floor
 
 /**
@@ -751,15 +748,15 @@ fun Player.heal(
 
 fun Player.getTarget(): Pawn? = attr[COMBAT_TARGET_FOCUS_ATTR]?.get()
 
-fun Player.hasSpellbook(book: Spellbook): Boolean = getVarbit(Varbit.PLAYER_SPELL_BOOK) == book.id
+fun Player.hasSpellbook(book: Spellbook): Boolean = getVarbit(4070) == book.id
 
-fun Player.getSpellbook(): Spellbook = Spellbook.values.first { getVarbit(Varbit.PLAYER_SPELL_BOOK) == it.id }
+fun Player.getSpellbook(): Spellbook = Spellbook.values.first { getVarbit(4070) == it.id }
 
-fun Player.setSpellbook(book: Spellbook) = setVarbit(Varbit.PLAYER_SPELL_BOOK, book.id)
+fun Player.setSpellbook(book: Spellbook) = setVarbit(4070, book.id)
 
-fun Player.getWeaponType(): Int = getVarbit(Varbit.WEAPON_TYPE_VARBIT)
+fun Player.getWeaponType(): Int = getVarbit(357)
 
-fun Player.getAttackStyle(): Int = getVarp(Varp.WEAPON_ATTACK_STYLE)
+fun Player.getAttackStyle(): Int = getVarp(43)
 
 fun Player.hasWeaponType(
     type: WeaponType,

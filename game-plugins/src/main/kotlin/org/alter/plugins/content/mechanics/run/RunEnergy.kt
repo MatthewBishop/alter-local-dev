@@ -2,7 +2,6 @@ package org.alter.plugins.content.mechanics.run
 
 import org.alter.api.EquipmentType
 import org.alter.api.Skills
-import org.alter.api.cfg.Varp
 import org.alter.api.ext.*
 import org.alter.game.model.bits.INFINITE_VARS_STORAGE
 import org.alter.game.model.bits.InfiniteVarsType
@@ -23,7 +22,7 @@ object RunEnergy {
      */
     val STAMINA_BOOST = TimerKey("stamina_boost", tickOffline = false)
 
-    const val RUN_ENABLED_VARP = Varp.RUN_MODE_VARP
+    const val RUN_ENABLED_VARP = 173
 
     fun toggle(p: Player) {
         if (p.runEnergy >= 100.0) {
@@ -60,11 +59,11 @@ object RunEnergy {
 
     private fun isWearingFullGrace(p: Player): Boolean =
         (p.equipment[EquipmentType.HEAD.id]?.id ?: -1) in GRACEFUL_HOODS &&
-            (p.equipment[EquipmentType.CAPE.id]?.id ?: -1) in GRACEFUL_CAPE &&
-            (p.equipment[EquipmentType.CHEST.id]?.id ?: -1) in GRACEFUL_TOP &&
-            (p.equipment[EquipmentType.LEGS.id]?.id ?: -1) in GRACEFUL_LEGS &&
-            (p.equipment[EquipmentType.GLOVES.id]?.id ?: -1) in GRACEFUL_GLOVES &&
-            (p.equipment[EquipmentType.BOOTS.id]?.id ?: -1) in GRACEFUL_BOOTS
+                (p.equipment[EquipmentType.CAPE.id]?.id ?: -1) in GRACEFUL_CAPE &&
+                (p.equipment[EquipmentType.CHEST.id]?.id ?: -1) in GRACEFUL_TOP &&
+                (p.equipment[EquipmentType.LEGS.id]?.id ?: -1) in GRACEFUL_LEGS &&
+                (p.equipment[EquipmentType.GLOVES.id]?.id ?: -1) in GRACEFUL_GLOVES &&
+                (p.equipment[EquipmentType.BOOTS.id]?.id ?: -1) in GRACEFUL_BOOTS
 
 
     /**

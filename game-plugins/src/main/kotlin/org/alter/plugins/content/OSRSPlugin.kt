@@ -3,19 +3,10 @@ package org.alter.plugins.content
 import org.alter.api.*
 import org.alter.api.CommonClientScripts
 import org.alter.api.InterfaceDestination
-import org.alter.api.cfg.*
-import org.alter.api.dsl.*
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
-import org.alter.game.model.attr.*
-import org.alter.game.model.container.*
-import org.alter.game.model.container.key.*
 import org.alter.game.model.entity.*
-import org.alter.game.model.item.*
-import org.alter.game.model.queue.*
-import org.alter.game.model.shop.*
-import org.alter.game.model.timer.*
 import org.alter.game.plugin.*
 
 class OSRSPlugin(
@@ -82,15 +73,15 @@ class OSRSPlugin(
                         ),
                 )
                 player.openDefaultInterfaces()
-                setVarbit(Varbit.COMBAT_LEVEL_VARBIT, combatLevel)
-                setVarbit(Varbit.CHATBOX_UNLOCKED, 1)
+                setVarbit(13027, combatLevel)
+                setVarbit(8119, 1)
                 runClientScript(CommonClientScripts.INTRO_MUSIC_RESTORE)
-                if (getVarp(Varp.PLAYER_HAS_DISPLAY_NAME) == 0 && username.isNotBlank()) {
-                    syncVarp(Varp.PLAYER_HAS_DISPLAY_NAME)
+                if (getVarp(1055) == 0 && username.isNotBlank()) {
+                    syncVarp(1055)
                 }
                 // Sync attack priority options.
-                syncVarp(Varp.NPC_ATTACK_PRIORITY_VARP)
-                syncVarp(Varp.PLAYER_ATTACK_PRIORITY_VARP)
+                syncVarp(1306)
+                syncVarp(1107)
                 // Send player interaction options.
                 sendOption("Follow", 3)
                 sendOption("Trade with", 4)
@@ -100,7 +91,7 @@ class OSRSPlugin(
                 message("Welcome to ${world.gameContext.name}.", ChatMessageType.GAME_MESSAGE)
                 // player.social.pushFriends(player)
                 // player.social.pushIgnores(player)
-                setVarbit(Varbit.ESC_CLOSES_CURRENT_INTERFACE, 1)
+                setVarbit(4681, 1)
 
                 /**
                  * @TODO
@@ -120,17 +111,17 @@ class OSRSPlugin(
 
         // Quest Tab
         onButton(InterfaceDestination.QUEST_ROOT.interfaceId, 8) {
-            player.setVarbit(Varbit.PLAYER_SUMMARY_FOCUS_TAB, 1)
+            player.setVarbit(8168, 1)
         //    player.openInterface(InterfaceDestination.QUEST_ROOT.interfaceId, 33, 399, 1)
         }
 
         onButton(InterfaceDestination.QUEST_ROOT.interfaceId, 13) {
-            player.setVarbit(Varbit.PLAYER_SUMMARY_FOCUS_TAB, 2)
+            player.setVarbit(8168, 2)
         //    player.openInterface(InterfaceDestination.QUEST_ROOT.interfaceId, 33, 259, 1)
         }
 
         onButton(InterfaceDestination.QUEST_ROOT.interfaceId, 18) {
-            player.setVarbit(Varbit.PLAYER_SUMMARY_FOCUS_TAB, 3)
+            player.setVarbit(8168, 3)
         //    player.openInterface(InterfaceDestination.QUEST_ROOT.interfaceId, 33, 245, 1)
         }
         onButton(245, 20) {
@@ -150,9 +141,9 @@ class OSRSPlugin(
         fullscreen: Boolean = false,
     ) {
         InterfaceDestination.getModals().forEach { pane ->
-            if (pane == InterfaceDestination.XP_COUNTER && player.getVarbit(Varbit.XP_DROPS_VISIBLE_VARBIT) == 0) {
+            if (pane == InterfaceDestination.XP_COUNTER && player.getVarbit(4702) == 0) {
                 return@forEach
-            } else if (pane == InterfaceDestination.MINI_MAP && player.getVarbit(Varbit.HIDE_DATA_ORBS_VARBIT) == 1) {
+            } else if (pane == InterfaceDestination.MINI_MAP && player.getVarbit(4084) == 1) {
                 return@forEach
             } else if (pane == InterfaceDestination.QUEST_ROOT) {
 //                when (player.getVarbit(Varbit.PLAYER_SUMMARY_FOCUS_TAB)) {

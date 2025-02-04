@@ -2,26 +2,14 @@ package org.alter.plugins.content.interfaces.itemsets
 
 import dev.openrune.cache.CacheManager.getEnum
 import dev.openrune.cache.CacheManager.getItem
-import org.alter.api.*
-import org.alter.api.cfg.*
-import org.alter.api.dsl.*
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
-import org.alter.game.model.attr.*
 import org.alter.game.model.attr.INTERACTING_ITEM_ID
 import org.alter.game.model.attr.INTERACTING_OPT_ATTR
 import org.alter.game.model.attr.INTERACTING_SLOT_ATTR
-import org.alter.game.model.container.*
-import org.alter.game.model.container.key.*
-import org.alter.game.model.entity.*
-import org.alter.game.model.item.*
 import org.alter.game.model.priv.Privilege
-import org.alter.game.model.queue.*
-import org.alter.game.model.shop.*
-import org.alter.game.model.timer.*
 import org.alter.game.plugin.*
-import org.alter.plugins.content.interfaces.itemsets.ItemSets
 import org.alter.plugins.content.interfaces.itemsets.ItemSets.openSets
 
 class ItemsetsPlugin(
@@ -32,7 +20,7 @@ class ItemsetsPlugin(
         
     init {
         onButton(ItemSets.ITEMSETS_INTERFACE, 2) {
-            val Item = getEnum(Enums.ITEM_SETS).getInt(player.attr[INTERACTING_ITEM_ID]!!)
+            val Item = getEnum(1034).getInt(player.attr[INTERACTING_ITEM_ID]!!)
             if (player.attr[INTERACTING_OPT_ATTR]!! == 1) {
                 var missing = 0
                 val message: StringBuilder = StringBuilder()
@@ -81,7 +69,7 @@ class ItemsetsPlugin(
             if (player.getInteractingOption() == 1) {
                 val slot = player.attr[INTERACTING_SLOT_ATTR]!!
                 val sitem = player.inventory[slot]?.id
-                getEnum(Enums.ITEM_SETS).values.filter { it.key == sitem }.firstNotNullOf {
+                getEnum(1034).values.filter { it.key == sitem }.firstNotNullOf {
                     try {
                         val setOfItems = getEnum(it.value as Int)
                         if (player.inventory.freeSlotCount >= setOfItems.getSize()) {

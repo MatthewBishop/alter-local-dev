@@ -2,22 +2,11 @@ package org.alter.plugins.content.interfaces.gameframe.xpdrops
 
 import dev.openrune.cache.CacheManager.getEnum
 import kotlin.math.roundToInt
-import org.alter.api.*
 import org.alter.api.ClientScript
-import org.alter.api.cfg.*
-import org.alter.api.dsl.*
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
-import org.alter.game.model.attr.*
-import org.alter.game.model.container.*
-import org.alter.game.model.container.key.*
-import org.alter.game.model.entity.*
-import org.alter.game.model.item.*
-import org.alter.game.model.queue.*
-import org.alter.game.model.shop.*
 import org.alter.game.model.skill.SkillSet
-import org.alter.game.model.timer.*
 import org.alter.game.plugin.*
 import org.alter.plugins.content.interfaces.xpdrops.XpSettings
 
@@ -52,15 +41,15 @@ class XpSettingsComponentsPlugin(
         val skillEnum = getEnum(681)
 
         listOf(
-            Pair(POSITION_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_POSITION),
-            Pair(SIZE_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_SIZE),
-            Pair(SPEED_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_SPEED),
-            Pair(DURATION_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_DURATION),
-            Pair(COUNTER_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_COUNTER),
-            Pair(PROGRESS_BAR_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_PROGRESS_BAR),
-            Pair(COLOUR_BAR_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_COLOUR),
-            Pair(GROUP_BAR_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_GROUP),
-            Pair(FAKE_DROPS_DROPDOWN_ID, Varbit.EXPERIENCE_TRACKER_FAKE_DROPS),
+            Pair(POSITION_DROPDOWN_ID, 4692),
+            Pair(SIZE_DROPDOWN_ID, 4693),
+            Pair(SPEED_DROPDOWN_ID, 4722),
+            Pair(DURATION_DROPDOWN_ID, 4694),
+            Pair(COUNTER_DROPDOWN_ID, 4697),
+            Pair(PROGRESS_BAR_DROPDOWN_ID, 4698),
+            Pair(COLOUR_BAR_DROPDOWN_ID, 4695),
+            Pair(GROUP_BAR_DROPDOWN_ID, 4696),
+            Pair(FAKE_DROPS_DROPDOWN_ID, 8120),
         ).forEach { (button, varbit) ->
             on_xp_button(button) {
                 player.setVarbit(varbit, player.getInteractingSlot() - 1)
@@ -70,39 +59,39 @@ class XpSettingsComponentsPlugin(
 
 // Skill Selection
         on_xp_button(CONFIGURE_SKILL) {
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL, player.getInteractingSlot() + 1)
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL, 0)
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL, player.getInteractingSlot() + 1)
+            player.setVarbit(4703, player.getInteractingSlot() + 1)
+            player.setVarbit(4703, 0)
+            player.setVarbit(4703, player.getInteractingSlot() + 1)
         }
 
 // Reset when we Discard.
         on_xp_button(RETURN_TO_SETTINGS) {
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL, 0)
-            if (player.getVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_MODE) > 0) {
-                player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_MODE, 0)
+            player.setVarbit(4703, 0)
+            if (player.getVarbit(4704) > 0) {
+                player.setVarbit(4704, 0)
             }
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL, 1) // Actl on osrs they set this one to wut it was before but i aint wasting memory on that shit.
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL, 0)
+            player.setVarbit(4703, 1) // Actl on osrs they set this one to wut it was before but i aint wasting memory on that shit.
+            player.setVarbit(4703, 0)
             player.setVarp(261, -1)
             player.setVarp(262, -1)
         }
 // No tracker or Goal
         on_xp_button(NO_TRACKER_OR_GOAL_COMPONENT_ID) {
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_MODE, 0)
+            player.setVarbit(4704, 0)
         }
 
 // Tracker
         on_xp_button(TRACKER_COMPONENT_ID) {
             player.setVarp(262, -1) // Tf Makes 61512 ?
             player.setVarp(261, -1) // Tf Makes 61512 ?
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_MODE, 1)
-            val slot = player.getVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL)
+            player.setVarbit(4704, 1)
+            val slot = player.getVarbit(4703)
             when {
                 slot in 0..23 -> {
                     val skillEnum = getEnum(681)
                     player.setVarp(
                         261,
-                        player.getSkills()[skillEnum.getInt(player.getVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL))].xp.roundToInt(),
+                        player.getSkills()[skillEnum.getInt(player.getVarbit(4703))].xp.roundToInt(),
                     )
                 }
                 slot == 24 -> {
@@ -121,14 +110,14 @@ class XpSettingsComponentsPlugin(
          * Goal will be assigned by: 1k -> 10k -> 100k -> 1m -> 10m -> 100m -> 1b -> 2147m
          */
         on_xp_button(GOAL_COMPONENT_ID) {
-            player.playSound(Sound.INTERFACE_SELECT1)
+            player.playSound(2266)
             player.setVarp(261, -1)
-            player.setVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_MODE, 2)
-            val slot = player.getVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL)
+            player.setVarbit(4704, 2)
+            val slot = player.getVarbit(4703)
             when {
                 slot in 0..23 -> {
 
-                    val skill = player.getSkills()[skillEnum.getInt(player.getVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL))]
+                    val skill = player.getSkills()[skillEnum.getInt(player.getVarbit(4703))]
                     player.setVarp(261, skill.xp.roundToInt())
                     player.setVarp(262, SkillSet.getXpForLevel(skill.currentLevel + 1).roundToInt())
                 }
@@ -162,7 +151,7 @@ class XpSettingsComponentsPlugin(
                 9 ->
                     player.setVarp(
                         261,
-                        player.getSkills()[skillEnum.getInt(player.getVarbit(Varbit.EXPERIENCE_TRACKER_CONFIGURED_SKILL))].xp.roundToInt(),
+                        player.getSkills()[skillEnum.getInt(player.getVarbit(4703))].xp.roundToInt(),
                     )
                 else -> "Something went wrong! method: on_xp_button(TRACKER_SET) Interaction slot: ${player.getInteractingOption()}"
             }
@@ -194,7 +183,7 @@ class XpSettingsComponentsPlugin(
         plugin: Plugin.() -> Unit,
     ) {
         onButton(XpSettings.SETUP_INTERFACE_ID, component) {
-            player.playSound(Sound.INTERFACE_SELECT1)
+            player.playSound(2266)
             plugin()
         }
     }

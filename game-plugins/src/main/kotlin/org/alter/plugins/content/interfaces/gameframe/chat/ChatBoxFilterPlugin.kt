@@ -2,19 +2,10 @@ package org.alter.plugins.content.interfaces.gameframe.chat
 
 import org.alter.api.*
 import org.alter.api.CommonClientScripts
-import org.alter.api.cfg.*
-import org.alter.api.dsl.*
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
-import org.alter.game.model.attr.*
-import org.alter.game.model.container.*
-import org.alter.game.model.container.key.*
-import org.alter.game.model.entity.*
-import org.alter.game.model.item.*
 import org.alter.game.model.queue.*
-import org.alter.game.model.shop.*
-import org.alter.game.model.timer.*
 import org.alter.game.plugin.*
 
 /**
@@ -28,37 +19,29 @@ class ChatBoxFilterPlugin(
 
     init {
 
-        val PARENT_CHAT_BOX_INTERFACE = 162
-        val GAME_BUTTON_COMPONENT = 7
-        val PUBLIC_BUTTON_COMPONENT = 11
-        val PRIVATE_BUTTON_COMPONENT = 15
-        val CHANNEL_BUTTON_COMPONENT = 19
-        val CLAN_BUTTON_COMPONENT = 23
-        val TRADE_BUTTON_COMPONENT = 27
-        val REPORT_BUG_BUTTON_COMPONENT = 31
-
         onLogin {
-            player.setVarbit(Varbit.CHATBOX_UNLOCKED, 1)
+            player.setVarbit(8119, 1)
         }
 
-        onButton(PARENT_CHAT_BOX_INTERFACE, GAME_BUTTON_COMPONENT) {
+        onButton(162, 7) {
             when (player.getInteractingOption()) {
                 1 -> {
                     player.toggleVarbit(26)
                 }
+
                 2 -> {
                     player.queue { dialog(this) }
                 }
             }
         }
 
-        listOf(PRIVATE_BUTTON_COMPONENT, CHANNEL_BUTTON_COMPONENT, CLAN_BUTTON_COMPONENT).forEach {
-            onButton(PARENT_CHAT_BOX_INTERFACE, it) {
+        listOf(15, 19, 23).forEach {
+            onButton(162, it) {
                 player.setVarbit(
                     when (it) {
-                        PRIVATE_BUTTON_COMPONENT -> 13674
-                        CHANNEL_BUTTON_COMPONENT -> 928
-                        CLAN_BUTTON_COMPONENT -> 929
+                        15 -> 13674
+                        19 -> 928
+                        23 -> 929
                         else -> {
                             return@onButton
                         }
@@ -69,20 +52,20 @@ class ChatBoxFilterPlugin(
                         3 -> 1
                         2 -> 0
                         else -> {
-                            println("[$PARENT_CHAT_BOX_INTERFACE : $it] ${player.getInteractingOption()} Interacting Option is unknown.")
+                            println("[${162} : $it] ${player.getInteractingOption()} Interacting Option is unknown.")
                             return@onButton
                         }
                     },
                 )
             }
         }
-        listOf(PUBLIC_BUTTON_COMPONENT, TRADE_BUTTON_COMPONENT).forEach {
-            onButton(PARENT_CHAT_BOX_INTERFACE, it) {
+        listOf(11, 27).forEach {
+            onButton(162, it) {
                 // Handled @TODO add setting to log these buttons that are being handled but should not do anything.
             }
         }
 
-        onButton(PARENT_CHAT_BOX_INTERFACE, REPORT_BUG_BUTTON_COMPONENT) {
+        onButton(162, 31) {
             player.runClientScript(CommonClientScripts.MAIN_MODAL_OPEN, -1, -1)
             player.openInterface(553, InterfaceDestination.MAIN_SCREEN)
             //TODO This script is no longer used
@@ -96,7 +79,7 @@ class ChatBoxFilterPlugin(
         }
     }
 
-    suspend fun dialog(it: QueueTask) {
+    private suspend fun dialog(it: QueueTask) {
         when (
             it.options(
                 "Filter them." /* Filter or unfilter.*/,

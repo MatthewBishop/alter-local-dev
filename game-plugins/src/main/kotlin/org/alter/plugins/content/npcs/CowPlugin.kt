@@ -1,18 +1,9 @@
 package org.alter.plugins.content.npcs
 
-import org.alter.api.*
-import org.alter.api.cfg.*
 import org.alter.api.dsl.*
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
-import org.alter.game.model.attr.*
-import org.alter.game.model.container.*
-import org.alter.game.model.container.key.*
-import org.alter.game.model.entity.*
-import org.alter.game.model.item.*
-import org.alter.game.model.queue.*
-import org.alter.game.model.shop.*
 import org.alter.game.model.timer.*
 import org.alter.game.plugin.*
 import org.alter.plugins.content.combat.isBeingAttacked
@@ -77,15 +68,15 @@ class CowPlugin(
                 }
 
                 anims {
-                    attack = Animation.COW_ATTACK
-                    block = Animation.COW_HIT
-                    death = Animation.COW_DEATH
+                    attack = 5849
+                    block = 5850
+                    death = 5851
                 }
 
                 sound {
-                    attackSound = Sound.COW_ATTACK
-                    blockSound = Sound.COW_HIT
-                    deathSound = Sound.COW_DEATH
+                    attackSound = 369
+                    blockSound = 371
+                    deathSound = 370
                 }
             }
         }

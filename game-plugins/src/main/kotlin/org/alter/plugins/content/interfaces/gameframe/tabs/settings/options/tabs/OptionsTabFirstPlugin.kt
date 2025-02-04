@@ -1,23 +1,13 @@
 package org.alter.plugins.content.interfaces.gameframe.tabs.settings.options.tabs
 
-import org.alter.api.*
 import org.alter.api.ClientScript
-import org.alter.api.cfg.*
-import org.alter.api.dsl.*
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
 import org.alter.game.model.attr.*
 import org.alter.game.model.attr.DISPLAY_MODE_CHANGE_ATTR
 import org.alter.game.model.attr.INTERACTING_SLOT_ATTR
-import org.alter.game.model.container.*
-import org.alter.game.model.container.key.*
-import org.alter.game.model.entity.*
 import org.alter.game.model.interf.DisplayMode
-import org.alter.game.model.item.*
-import org.alter.game.model.queue.*
-import org.alter.game.model.shop.*
-import org.alter.game.model.timer.*
 import org.alter.game.plugin.*
 import org.alter.plugins.content.interfaces.options.OptionsTab
 
@@ -122,7 +112,7 @@ class OptionsTabFirstPlugin(
                 when (change) {
                     2 ->
                         if (player.getVarbit(
-                                Varbit.SIDESTONES_ARRAGEMENT_VARBIT,
+                                4607,
                             ) == 1
                         ) {
                             DisplayMode.RESIZABLE_LIST
@@ -139,11 +129,11 @@ class OptionsTabFirstPlugin(
             val mode =
                 when (slot) {
                     2 -> {
-                        player.setVarbit(Varbit.SIDESTONES_ARRAGEMENT_VARBIT, 0)
+                        player.setVarbit(4607, 0)
                         DisplayMode.RESIZABLE_NORMAL
                     }
                     3 -> {
-                        player.setVarbit(Varbit.SIDESTONES_ARRAGEMENT_VARBIT, 1)
+                        player.setVarbit(4607, 1)
                         DisplayMode.RESIZABLE_LIST
                     }
                     else -> DisplayMode.FIXED
@@ -156,85 +146,85 @@ class OptionsTabFirstPlugin(
 
         bind_setting(child = PLAYER_ATTACK_OPTION) {
             val slot = player.attr[INTERACTING_SLOT_ATTR]!!.toInt() - 1
-            player.setVarp(Varp.PLAYER_ATTACK_PRIORITY_VARP, slot)
+            player.setVarp(1107, slot)
         }
 
         bind_setting(child = NPC_ATTACK_OPTION) {
             val slot = player.attr[INTERACTING_SLOT_ATTR]!!.toInt() - 1
-            player.setVarp(Varp.NPC_ATTACK_PRIORITY_VARP, slot)
+            player.setVarp(1306, slot)
         }
 
         bind_setting(child = RUN_MODE_BUTTON) {
-            player.toggleVarp(Varp.RUN_MODE_VARP)
+            player.toggleVarp(173)
         }
 
         bind_setting(child = ACCEPT_AID_BUTTON) {
-            player.toggleVarp(Varp.ACCEPT_AID_VARP)
+            player.toggleVarp(427)
         }
         bind_setting(child = SKULL_PROTECTION_BUTTON) {
-            player.toggleVarbit(Varbit.PK_PREVENT_SKULL)
+            player.toggleVarbit(13131)
         }
 
         bind_setting(63) {
-            player.setVarbit(Varbit.SETTINGS_TAB_FOCUS, 0)
+            player.setVarbit(9683, 0)
         }
         bind_setting(68) {
-            player.setVarbit(Varbit.SETTINGS_TAB_FOCUS, 1)
+            player.setVarbit(9683, 1)
         }
         bind_setting(69) {
-            player.setVarbit(Varbit.SETTINGS_TAB_FOCUS, 2)
+            player.setVarbit(9683, 2)
         }
         bind_setting(MUSIC_BAR) {
-            player.setVarp(Varp.AUDIO_MUSIC_VOLUME, player.getInteractingSlot() * 5)
+            player.setVarp(168, player.getInteractingSlot() * 5)
         }
         bind_setting(SOUND_BAR) {
-            player.setVarp(Varp.AUDIO_SOUND_EFFECT_VOLUME, player.getInteractingSlot() * 5)
+            player.setVarp(169, player.getInteractingSlot() * 5)
         }
         bind_setting(AREA_SOUND_BAR) {
-            player.setVarp(Varp.AUDIO_AREA_SOUND_VOLUME, player.getInteractingSlot() * 5)
+            player.setVarp(872, player.getInteractingSlot() * 5)
         }
 
         bind_setting(MUTE_MASTER_SOUND_BAR) {
-            player.setVarp(Varp.MASTER_SOUND_VOLUME, player.getInteractingSlot() * 5)
+            player.setVarp(3796, player.getInteractingSlot() * 5)
         }
         bind_setting(MUTE_MUSIC) {
-            if (player.getVarp(Varp.AUDIO_MUSIC_VOLUME) == 0) {
-                player.setVarp(Varp.AUDIO_MUSIC_VOLUME, player.attr[AUDIO_MUSIC_VOLUME] ?: 100)
+            if (player.getVarp(168) == 0) {
+                player.setVarp(168, player.attr[AUDIO_MUSIC_VOLUME] ?: 100)
             } else {
-                player.attr[AUDIO_MUSIC_VOLUME] = player.getVarp(Varp.AUDIO_MUSIC_VOLUME)
-                player.setVarp(Varp.AUDIO_MUSIC_VOLUME, 0)
+                player.attr[AUDIO_MUSIC_VOLUME] = player.getVarp(168)
+                player.setVarp(168, 0)
             }
         }
 
 
         bind_setting(ZOOM_TOGGLE_BUTTON) {
-            player.toggleVarbit(Varbit.DISABLE_ZOOM)
+            player.toggleVarbit(6357)
         }
 
         bind_setting(MUTE_MASTER_SOUND) {
-            if (player.getVarp(Varp.MASTER_SOUND_VOLUME) == 0) {
-                player.setVarp(Varp.MASTER_SOUND_VOLUME, player.attr[MASTER_SOUND_VOLUME] ?: 100)
+            if (player.getVarp(3796) == 0) {
+                player.setVarp(3796, player.attr[MASTER_SOUND_VOLUME] ?: 100)
             } else {
-                player.attr[MASTER_SOUND_VOLUME] = player.getVarp(Varp.MASTER_SOUND_VOLUME)
-                player.setVarp(Varp.MASTER_SOUND_VOLUME, 0)
+                player.attr[MASTER_SOUND_VOLUME] = player.getVarp(3796)
+                player.setVarp(3796, 0)
             }
         }
 
         bind_setting(MUTE_SOUND) {
-            if (player.getVarp(Varp.AUDIO_SOUND_EFFECT_VOLUME) == 0) {
-                player.setVarp(Varp.AUDIO_SOUND_EFFECT_VOLUME, player.attr[SOUND_EFFECT_VOLUME] ?: 100)
+            if (player.getVarp(169) == 0) {
+                player.setVarp(169, player.attr[SOUND_EFFECT_VOLUME] ?: 100)
             } else {
-                player.attr[SOUND_EFFECT_VOLUME] = player.getVarp(Varp.AUDIO_SOUND_EFFECT_VOLUME)
-                player.setVarp(Varp.AUDIO_SOUND_EFFECT_VOLUME, 0)
+                player.attr[SOUND_EFFECT_VOLUME] = player.getVarp(169)
+                player.setVarp(169, 0)
             }
         }
 
         bind_setting(MUTE_AREA_SOUND) {
-            if (player.getVarp(Varp.AUDIO_AREA_SOUND_VOLUME) == 0) {
-                player.setVarp(Varp.AUDIO_AREA_SOUND_VOLUME, player.attr[AREA_SOUND_VOLUME] ?: 100)
+            if (player.getVarp(872) == 0) {
+                player.setVarp(872, player.attr[AREA_SOUND_VOLUME] ?: 100)
             } else {
-                player.attr[AREA_SOUND_VOLUME] = player.getVarp(Varp.AUDIO_AREA_SOUND_VOLUME)
-                player.setVarp(Varp.AUDIO_AREA_SOUND_VOLUME, 0)
+                player.attr[AREA_SOUND_VOLUME] = player.getVarp(872)
+                player.setVarp(872, 0)
             }
         }
 
