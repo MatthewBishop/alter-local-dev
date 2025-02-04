@@ -14,6 +14,7 @@ import net.rsprot.protocol.game.outgoing.sound.SynthSound
 import net.rsprot.protocol.game.outgoing.varp.VarpLarge
 import net.rsprot.protocol.game.outgoing.varp.VarpSmall
 import org.alter.api.*
+import org.alter.api.CommonClientScripts.getClientScript
 import org.alter.api.cfg.Song
 import org.alter.game.model.World
 import org.alter.game.model.attr.CHANGE_LOGGING
@@ -39,7 +40,7 @@ import kotlin.math.floor
  *
  * https://github.com/RuneStar/cs2-scripts/blob/master/scripts/[clientscript,interface_inv_init_big].cs2
  */
-val INTERFACE_INV_INIT_BIG = ClientScript("interface_inv_init_big")
+val INTERFACE_INV_INIT_BIG = getClientScript("interface_inv_init_big")
 
 fun Player.openShop(shop: String) {
     val s = world.getShop(shop)
@@ -108,12 +109,8 @@ fun Player.openUrl(url: String) {
     write(UrlOpen(url))
 }
 
-fun Player.runClientScript(script: CommonClientScripts, vararg args: Any) {
-    write(RunClientScript(script.script.id, args.toList()))
-}
-
-fun Player.runClientScript(script: ClientScript, vararg args: Any) {
-    write(RunClientScript(script.id, args.toList()))
+fun Player.runClientScript(id: Int, vararg args: Any) {
+    write(RunClientScript(id, args.toList()))
 }
 
 fun Player.focusTab(tab: GameframeTab) {

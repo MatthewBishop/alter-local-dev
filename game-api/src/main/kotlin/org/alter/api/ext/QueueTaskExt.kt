@@ -3,8 +3,8 @@ package org.alter.api.ext
 import dev.openrune.cache.CacheManager.getItem
 import dev.openrune.cache.CacheManager.getNpc
 import net.rsprot.protocol.game.incoming.resumed.ResumePauseButton
-import org.alter.api.ClientScript
 import org.alter.api.CommonClientScripts
+import org.alter.api.CommonClientScripts.getClientScript
 import org.alter.api.InterfaceDestination
 import org.alter.api.Skills
 import org.alter.game.model.attr.INTERACTING_NPC_ATTR
@@ -131,7 +131,7 @@ suspend fun QueueTask.interfaceOptions(
  * The integer input.
  */
 suspend fun QueueTask.inputInt(description: String = "Enter amount"): Int {
-    player.runClientScript(ClientScript("meslayer_mode7"), description)
+    player.runClientScript(getClientScript("meslayer_mode7"), description)
 
     terminateAction = closeInput
     waitReturnValue()
@@ -148,7 +148,7 @@ suspend fun QueueTask.inputInt(description: String = "Enter amount"): Int {
  * @return the string input.
  */
 suspend fun QueueTask.inputString(description: String = "Enter text"): String {
-    player.runClientScript(ClientScript("meslayer_mode9"), description)
+    player.runClientScript(getClientScript("meslayer_mode9"), description)
 
     terminateAction = closeInput
     waitReturnValue()
@@ -167,7 +167,7 @@ suspend fun QueueTask.inputString(description: String = "Enter text"): String {
  * online.
  */
 suspend fun QueueTask.inputPlayer(description: String = "Enter name"): Player? {
-    player.runClientScript(ClientScript("meslayer_mode8"), description)
+    player.runClientScript(getClientScript("meslayer_mode8"), description)
 
     terminateAction = closeInput
     waitReturnValue()
@@ -215,8 +215,8 @@ suspend fun QueueTask.searchItemWithPrevious(message: String): Int {
     player.runClientScript(CommonClientScripts.GE_OFFER_SET_DESC, "", "", 30474256, 30474258)
     player.runClientScript(CommonClientScripts.GE_OFFER_SET_DESC, "Click the icon on the left to search for items.", "", 30474266, 30474268)
     player.runClientScript(CommonClientScripts.GE_SEARCH_ITEMS, message, 1, -1, 1)
-    player.runClientScript(ClientScript(id = 4517), 0, 100, 75)
-    player.runClientScript(ClientScript(id = 4518), 100, 100)
+    player.runClientScript(id = 4517, 0, 100, 75)
+    player.runClientScript(id = 4518, 100, 100)
 
     terminateAction = closeInput
     waitReturnValue()
@@ -392,7 +392,7 @@ suspend fun QueueTask.destroyItem(
 ): Boolean {
     player.runClientScript(CommonClientScripts.CHATBOX_RESET_BACKGROUND)
     player.openInterface(parent = 162, child = CHATBOX_CHILD, interfaceId = 584)
-    player.runClientScript(ClientScript("confirmdestroy_init"), item, amount, 0, title, note)
+    player.runClientScript(getClientScript("confirmdestroy_init"), item, amount, 0, title, note)
     player.setInterfaceEvents(interfaceId = 584, component = 0, range = 0..1, setting = 1)
 
     terminateAction = closeDialog

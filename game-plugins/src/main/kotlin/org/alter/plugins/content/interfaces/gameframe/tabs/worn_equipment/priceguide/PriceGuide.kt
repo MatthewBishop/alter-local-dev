@@ -1,7 +1,6 @@
 package org.alter.plugins.content.interfaces.priceguide
 
 import dev.openrune.cache.CacheManager.getItem
-import org.alter.api.ClientScript
 import org.alter.api.CommonClientScripts
 import org.alter.api.InterfaceDestination
 import org.alter.api.ext.*
@@ -248,7 +247,7 @@ object PriceGuide {
             }
         }
 
-        p.runClientScript(ClientScript("ge_pricechecker_prices"), *costs)
+        p.runClientScript(CommonClientScripts.getClientScript("ge_pricechecker_prices"), *costs)
         p.runClientScript(CommonClientScripts.SET_TEXT_ALIGN, 1, 1, 15, 30408716)
 
         // p.setComponentText(interfaceId = PRICE_GUIDE_INTERFACE_ID, component = 12, text = "Total guide price:<br><col=ffffff>${DecimalFormat().format(guideContainer.getNetworth(p.world))}</col>")

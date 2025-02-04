@@ -1,7 +1,6 @@
 package org.alter.plugins.content.interfaces.equipstats
 
 import org.alter.api.BonusSlot
-import org.alter.api.ClientScript
 import org.alter.api.ext.*
 import org.alter.game.model.entity.Player
 
@@ -57,7 +56,7 @@ object EquipmentStats {
             setEquipCompText(component = 41, text = bonusTextMap()[16])
             setEquipCompText(component = 42, text = bonusTextMap()[17])
             runClientScript(
-                ClientScript(id = 7065),
+                id = 7065,
                 5505075,
                 5505064,
                 "Increases your effective accuracy and damage against undead creatures. For multi-target Ranged and Magic attacks, this applies only to the primary target. It does not stack with the Slayer multiplier."

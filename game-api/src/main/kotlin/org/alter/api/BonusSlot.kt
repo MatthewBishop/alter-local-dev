@@ -3,16 +3,16 @@ package org.alter.api
 /**
  * @author Tom <rspsmods@gmail.com>
  */
-enum class BonusSlot(val id: Int) {
-    ATTACK_STAB(id = 0),
-    ATTACK_SLASH(id = 1),
-    ATTACK_CRUSH(id = 2),
-    ATTACK_MAGIC(id = 3),
-    ATTACK_RANGED(id = 4),
+sealed class BonusSlot(val id: Int) {
 
-    DEFENCE_STAB(id = 5),
-    DEFENCE_SLASH(id = 6),
-    DEFENCE_CRUSH(id = 7),
-    DEFENCE_MAGIC(id = 8),
-    DEFENCE_RANGED(id = 9),
+    data object ATTACK_STAB : BonusSlot(id = 0)
+    data object ATTACK_SLASH : BonusSlot(id = 1)
+    data object ATTACK_CRUSH : BonusSlot(id = 2)
+    data object ATTACK_MAGIC : BonusSlot(id = 3)
+    data object ATTACK_RANGED : BonusSlot(id = 4)
+    data object DEFENCE_STAB : BonusSlot(id = 5)
+    data object DEFENCE_SLASH : BonusSlot(id = 6)
+    data object DEFENCE_CRUSH : BonusSlot(id = 7)
+    data object DEFENCE_MAGIC : BonusSlot(id = 8)
+    data object DEFENCE_RANGED : BonusSlot(id = 9)
 }

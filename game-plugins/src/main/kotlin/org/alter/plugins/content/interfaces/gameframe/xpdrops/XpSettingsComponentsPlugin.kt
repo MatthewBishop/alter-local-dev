@@ -2,7 +2,7 @@ package org.alter.plugins.content.interfaces.gameframe.xpdrops
 
 import dev.openrune.cache.CacheManager.getEnum
 import kotlin.math.roundToInt
-import org.alter.api.ClientScript
+import org.alter.api.CommonClientScripts.getClientScript
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
@@ -53,7 +53,7 @@ class XpSettingsComponentsPlugin(
         ).forEach { (button, varbit) ->
             on_xp_button(button) {
                 player.setVarbit(varbit, player.getInteractingSlot() - 1)
-                player.runClientScript(ClientScript("xpdrops_fake"), 3, 20000001) // @TODO
+                player.runClientScript(getClientScript("xpdrops_fake"), 3, 20000001) // @TODO
             }
         }
 

@@ -2,7 +2,6 @@ package org.alter.plugins.content.items.lootingbag
 
 import dev.openrune.cache.CacheManager.getItem
 import org.alter.api.*
-import org.alter.api.ClientScript
 import org.alter.api.CommonClientScripts
 import org.alter.api.cfg.*
 import org.alter.api.dsl.*
@@ -289,7 +288,7 @@ class LootingBagPlugin(
         p.sendItemContainer(LOOTING_BAG_CONTAINER_ID, container)
         /** @TODO */
         // p.setComponentText(interfaceId = TAB_INTERFACE_ID, component = VALUE_TEXT_COMPONENT, text = "Value: ${container.getNetworth(world).decimalFormat()} coins")
-        p.runClientScript(ClientScript(id = 1235), LOOTING_BAG_CONTAINER_ID, *get_item_prices(world, container))
+        p.runClientScript(id = 1235, LOOTING_BAG_CONTAINER_ID, *get_item_prices(world, container))
 
         set_queue(p)
     }
@@ -301,7 +300,7 @@ class LootingBagPlugin(
 
         /** @TODO */
         // p.setComponentText(interfaceId = TAB_INTERFACE_ID, component = VALUE_TEXT_COMPONENT, text = "Bag value: ${p.inventory.getNetworth(world).decimalFormat()} coins")
-        p.runClientScript(ClientScript(id = 1235), INV_CONTAINER_KEY, *get_item_prices(world, p.inventory))
+        p.runClientScript(id = 1235, INV_CONTAINER_KEY, *get_item_prices(world, p.inventory))
 
         set_queue(p)
     }

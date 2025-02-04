@@ -1,6 +1,6 @@
 package org.alter.plugins.content.interfaces.gameframe.tabs.settings.options.tabs
 
-import org.alter.api.ClientScript
+import org.alter.api.CommonClientScripts.getClientScript
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
@@ -139,7 +139,7 @@ class OptionsTabFirstPlugin(
                     else -> DisplayMode.FIXED
                 }
             if (!(mode.isResizable() && player.interfaces.displayMode.isResizable())) {
-                player.runClientScript(ClientScript("settings_client_mode"), slot - 1)
+                player.runClientScript(getClientScript("settings_client_mode"), slot - 1)
             }
             player.toggleDisplayInterface(mode)
         }

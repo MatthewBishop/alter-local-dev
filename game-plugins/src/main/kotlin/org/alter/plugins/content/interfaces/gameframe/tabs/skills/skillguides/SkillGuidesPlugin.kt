@@ -1,8 +1,8 @@
 package org.alter.plugins.content.interfaces.gameframe.tabs.skills.skillguides
 
 import org.alter.api.*
-import org.alter.api.ClientScript
 import org.alter.api.CommonClientScripts
+import org.alter.api.CommonClientScripts.getClientScript
 import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
@@ -35,7 +35,7 @@ class SkillGuidesPlugin(
                 } else {
                     player.runClientScript(CommonClientScripts.MAIN_MODAL_OPEN, -1, -3)
                     player.openInterface(interfaceId = 860, dest = InterfaceDestination.MAIN_SCREEN, isModal = true)
-                    player.runClientScript(ClientScript("skill_guide_v2_init"), bit, 0)
+                    player.runClientScript(getClientScript("skill_guide_v2_init"), bit, 0)
                     player.setInterfaceEvents(interfaceId = 860, component = 7, 0..200, InterfaceEvent.ClickOp1)
                 }
             }
