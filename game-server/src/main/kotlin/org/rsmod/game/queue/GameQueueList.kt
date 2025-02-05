@@ -16,7 +16,7 @@ class GameQueueList internal constructor(
         pending.add(queueBlock)
     }
 
-    internal suspend fun cycle() {
+    internal fun cycle() {
         cycleQueues()
         addPending()
     }
@@ -26,7 +26,7 @@ class GameQueueList internal constructor(
         queues.removeIf { it.task.isIdle }
     }
 
-    private suspend fun addPending() {
+    private fun addPending() {
         while (pending.isNotEmpty()) {
             val ctx = pending.poll() ?: break
             val task = GameCoroutineContextElement()
