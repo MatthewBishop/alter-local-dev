@@ -48,12 +48,12 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
     private fun processInitialScripts() {
         if (scripts.isEmpty()) return
         val hasStrongScript = scripts.any { it.type == QueueType.Strong }
-        if (hasStrongScript) player.closeInterface()
+        if (hasStrongScript) player.closeInterfaceModal()
         scripts.forEach { it.delay-- }
         while (scripts.isNotEmpty()) {
             val count = scripts.removeProcessedScripts()
             removeAllExpiredScripts()
-            if (pendingScripts.isNotEmpty() && pendingScripts.any { it.type == QueueType.Strong }) player.closeInterface()
+            if (pendingScripts.isNotEmpty() && pendingScripts.any { it.type == QueueType.Strong }) player.closeInterfaceModal()
             if (count <= 0) break
         }
     }
@@ -73,7 +73,7 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
         val currentCount = size
         removeAll { script ->
             if (script.delay == Int.MIN_VALUE) return@removeAll true
-            if (script.type == QueueType.Strong) player.closeInterface()
+            if (script.type == QueueType.Strong) player.closeInterfaceModal()
             if (!script.canProcess()) return@removeAll false
             val task = GameCoroutineContextElement()
             val block = suspend { withContext(task) { script.block.block() } }
@@ -106,7 +106,7 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
             cycle()
             true
         } catch (e: Exception) {
-            player.logException(e)
+            e.printStackTrace()
             false
         }
     }
@@ -116,13 +116,13 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
             block.startCoroutine(GameCoroutineContinuation)
             true
         } catch (e: Exception) {
-            player.logException(e)
+            e.printStackTrace()
             false
         }
     }
 
     private fun QueueScript.canProcess(): Boolean =
-        (type == QueueType.Soft || (!player.delayed() && !player.interfaces.containsModal())) && delay <= 0
+        (type == QueueType.Soft || (!player.world.plugins.isMenuOpened(player))) && delay <= 0
 
     private fun movePendingScripts() {
         if (pendingScripts.isEmpty()) return
@@ -251,7 +251,7 @@ class NpcQueueStack(private val npc: Npc) : QueueStack {
             cycle()
             true
         } catch (e: Exception) {
-            npc.logException(e)
+            e.printStackTrace()
             false
         }
     }
@@ -261,12 +261,12 @@ class NpcQueueStack(private val npc: Npc) : QueueStack {
             block.startCoroutine(GameCoroutineContinuation)
             true
         } catch (e: Exception) {
-            npc.logException(e)
+            e.printStackTrace()
             false
         }
     }
 
-    private fun QueueScript.canProcess(): Boolean = !npc.delayed() && delay <= 0
+    private fun QueueScript.canProcess(): Boolean = delay <= 0
 
     private fun movePendingScripts() {
         if (pendingScripts.isEmpty()) return
