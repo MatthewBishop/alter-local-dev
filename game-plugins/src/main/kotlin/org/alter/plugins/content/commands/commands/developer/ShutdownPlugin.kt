@@ -8,6 +8,7 @@ import org.alter.game.model.priv.Privilege
 import org.alter.game.model.timer.FORCE_DISCONNECTION_TIMER
 import org.alter.game.plugin.KotlinPlugin
 import org.alter.game.plugin.PluginRepository
+import org.rsmod.game.coroutines.pause
 import kotlin.system.exitProcess
 
 class ShutdownPlugin(
@@ -27,9 +28,9 @@ class ShutdownPlugin(
             world.queue {
                 world.rebootTimer = cycles
                 world.sendRebootTimer(cycles)
-                wait(cycles)
+                pause(cycles)
                 world.players.forEach { player -> player.timers[FORCE_DISCONNECTION_TIMER] = 0 }
-                wait(5)
+                pause(5)
                 exitProcess(0)
             }
         }

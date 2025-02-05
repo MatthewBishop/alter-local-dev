@@ -16,8 +16,8 @@ class QueueHandlerTask : GameTask {
     ) {
         var playerQueues = 0
         var npcQueues = 0
-        val worldQueues: Int = world.queues.size
-        world.queues.cycle()
+        val worldQueues: Int = 0//world.queueList.size
+        world.queueList.cycle()
 
         service.totalPlayerQueues = playerQueues
         service.totalNpcQueues = npcQueues

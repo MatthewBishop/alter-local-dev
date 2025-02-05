@@ -8,7 +8,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
 import net.rsprot.protocol.api.NetworkService
 import net.rsprot.protocol.game.outgoing.logout.Logout
 import net.rsprot.protocol.game.outgoing.misc.client.UpdateRebootTimer
@@ -23,10 +22,6 @@ import org.alter.game.model.combat.NpcCombatDef
 import org.alter.game.model.entity.*
 import org.alter.game.model.instance.InstancedMapAllocator
 import org.alter.game.model.priv.PrivilegeSet
-import org.alter.game.model.queue.QueueTask
-import org.alter.game.model.queue.QueueTaskSet
-import org.alter.game.model.queue.TaskPriority
-import org.alter.game.model.queue.impl.WorldQueueTaskSet
 import org.alter.game.model.region.ChunkSet
 import org.alter.game.model.shop.Shop
 import org.alter.game.model.timer.TimerMap
@@ -35,6 +30,7 @@ import org.alter.game.plugin.PluginRepository
 import org.alter.game.service.GameService
 import org.alter.game.service.Service
 import org.alter.game.service.xtea.XteaKeyService
+import org.rsmod.game.queue.GameQueueList
 import org.rsmod.routefinder.LineValidator
 import org.rsmod.routefinder.RouteFinding
 import org.rsmod.routefinder.StepValidator
@@ -69,7 +65,7 @@ class World(val gameContext: GameContext, val devContext: DevContext) {
 
     lateinit var coroutineDispatcher: CoroutineDispatcher
 
-    internal var queues: QueueTaskSet = WorldQueueTaskSet()
+    internal var queueList = GameQueueList()
 
     val players = PawnList(arrayOfNulls<Player>(gameContext.playerLimit))
 
@@ -600,8 +596,8 @@ class World(val gameContext: GameContext, val devContext: DevContext) {
         return null
     }
 
-    fun queue(logic: suspend QueueTask.(CoroutineScope) -> Unit) {
-        queues.queue(this, coroutineDispatcher, TaskPriority.STANDARD, logic)
+    fun queue(block: suspend () -> Unit) {
+        queueList.queue(block)
     }
 
     fun executePlugin(
