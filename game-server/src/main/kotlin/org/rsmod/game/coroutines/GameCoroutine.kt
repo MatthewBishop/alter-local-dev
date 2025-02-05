@@ -11,8 +11,8 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.reflect.KClass
 
-@Suppress("UNCHECKED_CAST", "MemberVisibilityCanBePrivate")
-@RestrictsSuspension
+@Suppress("UNCHECKED_CAST", "MemberVisibilityCanBePrivate")//not in rsmod2 currently
+@RestrictsSuspension//not in rsmod2 currently
 public class GameCoroutine(public val debugName: String? = null) {
 
     private var suspension: GameCoroutineSuspension<Any>? = null
@@ -47,7 +47,7 @@ public class GameCoroutine(public val debugName: String? = null) {
         resume()
     }
 
-    public suspend fun pause(ticks: Int) {
+    public suspend fun pause(ticks: Int) {//not in rsmod2 currently
         if (ticks <= 0) return
         suspendCoroutineUninterceptedOrReturn {
             val condition = TickResumeCondition(ticks)
@@ -80,9 +80,12 @@ public class GameCoroutine(public val debugName: String? = null) {
     private companion object {
 
         private fun <T> GameCoroutineSuspension<T>.resume(): Boolean {
-            val deferred = condition.resumeOrNull() ?: return false
-            continuation.resume(deferred)
-            return true
+            val deferred = condition.resumeOrNull()
+            if (deferred != null) {
+                continuation.resume(deferred)
+                return true
+            }
+            return false
         }
     }
 }

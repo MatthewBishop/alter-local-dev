@@ -5,7 +5,7 @@ import org.rsmod.game.coroutines.throwable.ScopeCancellationException
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.startCoroutine
 
-public class GameCoroutineScope {
+public class GameCoroutineScope {//not in rsmod2 currently
 
     private val _children = mutableListOf<GameCoroutine>()
     public val children: List<GameCoroutine> get() = _children
