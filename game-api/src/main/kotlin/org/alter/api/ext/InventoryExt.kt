@@ -297,34 +297,3 @@ fun Player.comboItemReplace(
     }
 }
 
-fun Player.produceItemBoxMessage(
-    player: Player,
-    vararg itemsToMake: Int,
-    title: String = if (itemsToMake.size == 1) "How many do you wish to make?" else "What would you like to make?",
-    max: Int = inventory.capacity,
-    growingDelay: Boolean = false,
-    logic: () -> Unit,
-) {
-    when {
-        max <= 0 -> {
-            return
-        }
-        max == 1 -> {
-            queue {
-                logic()
-            }
-        }
-        else -> {
-            queue {
-                produceItemBox(player, *itemsToMake, title = title, maxProducable = max) { _, qty ->
-                    player.queue {
-                        repeat(qty) {
-                            if (growingDelay) wait(Math.min(1 + it, 2)) else wait(1) // insures production tasks are not spammed
-                            logic() // logic may contain it's own delays
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
