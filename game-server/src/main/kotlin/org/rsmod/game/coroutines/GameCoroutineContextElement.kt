@@ -77,4 +77,6 @@ public class GameCoroutineContextElement : AbstractCoroutineContextElement(Corou
             val state: GameCoroutineState<T>
         )
     }
+
+    fun state() = coroutine?.state
 }
