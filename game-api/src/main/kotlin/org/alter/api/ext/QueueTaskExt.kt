@@ -9,8 +9,8 @@ import org.alter.game.model.attr.INTERACTING_NPC_ATTR
 import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.QueueTask
 import org.alter.rscm.RSCM.getRSCM
-import org.rsmod.game.coroutines.pause
-import org.rsmod.game.coroutines.stop
+import org.rsmod.game.coroutines102.pause
+import org.rsmod.game.coroutines102.stop
 
 /**
  * The child id of the chat box in the gameframe interface. This can change

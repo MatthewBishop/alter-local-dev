@@ -1,9 +1,9 @@
-package org.rsmod.game.coroutines
+package org.rsmod.game.coroutines102
 
-import org.rsmod.game.coroutines.state.GameCoroutineDeferValueState
-import org.rsmod.game.coroutines.state.GameCoroutinePredicateState
-import org.rsmod.game.coroutines.state.GameCoroutineState
-import org.rsmod.game.coroutines.state.GameCoroutineTimedState
+import org.rsmod.game.coroutines.GameCoroutineSuspension
+import org.rsmod.game.coroutines.resume.DeferResumeCondition
+import org.rsmod.game.coroutines102.state.GameCoroutinePredicateState
+import org.rsmod.game.coroutines102.state.GameCoroutineTimedState
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.CoroutineContext
@@ -13,7 +13,7 @@ import kotlin.reflect.KClass
 
 public class GameCoroutineContextElement : AbstractCoroutineContextElement(CoroutineContextKey) {
 
-    private var coroutine: GameCoroutine<out Any>? = null
+    private var coroutine: GameCoroutineSuspension<out Any>? = null
 
     public val isSuspended: Boolean
         get() = coroutine != null
@@ -36,32 +36,32 @@ public class GameCoroutineContextElement : AbstractCoroutineContextElement(Corou
 
     public fun pause(ticks: Int, continuation: Continuation<Unit>) {
         val state = GameCoroutineTimedState(ticks)
-        coroutine = GameCoroutine(continuation, state)
+        coroutine = GameCoroutineSuspension(continuation, state)
     }
 
     public fun pause(condition: () -> Boolean, continuation: Continuation<Unit>) {
         val state = GameCoroutinePredicateState(condition)
-        coroutine = GameCoroutine(continuation, state)
+        coroutine = GameCoroutineSuspension(continuation, state)
     }
 
     public fun <T : Any> pause(type: KClass<T>, continuation: Continuation<T>) {
-        val state = GameCoroutineDeferValueState(type)
-        coroutine = GameCoroutine(continuation, state)
+        val state = DeferResumeCondition(type)
+        coroutine = GameCoroutineSuspension(continuation, state)
     }
 
     @Suppress("UNCHECKED_CAST")
     public fun submit(value: Any) {
-        val coroutine = coroutine as? GameCoroutine<Any> ?: error("${toString()} is not suspended.")
-        val state = coroutine.state
-        if (state !is GameCoroutineDeferValueState || state.type != value::class) {
+        val coroutine = coroutine as? GameCoroutineSuspension<Any> ?: error("${toString()} is not suspended.")
+        val state = coroutine.condition
+        if (state !is DeferResumeCondition || state.type != value::class) {
             return
         }
         state.set(value)
         tryResume()
     }
 
-    private fun <T> GameCoroutine<T>.resume(): Boolean {
-        val deferred = state.resumeOrNull() ?: return false
+    private fun <T> GameCoroutineSuspension<T>.resume(): Boolean {
+        val deferred = condition.resumeOrNull() ?: return false
         continuation.resume(deferred)
         return true
     }
@@ -72,11 +72,7 @@ public class GameCoroutineContextElement : AbstractCoroutineContextElement(Corou
 
         internal object CoroutineContextKey : CoroutineContext.Key<GameCoroutineContextElement>
 
-        private data class GameCoroutine<T>(
-            val continuation: Continuation<T>,
-            val state: GameCoroutineState<T>
-        )
     }
 
-    fun state() = coroutine?.state
+    fun state() = coroutine?.condition
 }

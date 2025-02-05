@@ -1,8 +1,8 @@
 package org.rsmod.game.queue
 
 import kotlinx.coroutines.withContext
-import org.rsmod.game.coroutines.GameCoroutineContextElement
-import org.rsmod.game.coroutines.GameCoroutineContinuation
+import org.rsmod.game.coroutines.complete.GameCoroutineSimpleCompletion
+import org.rsmod.game.coroutines102.GameCoroutineContextElement
 import java.util.*
 import kotlin.coroutines.startCoroutine
 
@@ -32,7 +32,7 @@ class GameQueueList internal constructor(
             val task = GameCoroutineContextElement()
             val block = suspend { withContext(task) { ctx.block() } }
             val queue = GameQueue(task)
-            block.startCoroutine(GameCoroutineContinuation)
+            block.startCoroutine(GameCoroutineSimpleCompletion)
             if (!queue.task.isIdle) {
                 queues.add(queue)
             }

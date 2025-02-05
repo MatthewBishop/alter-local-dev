@@ -8,7 +8,7 @@ import org.alter.game.model.priv.Privilege
 import org.alter.game.model.timer.FORCE_DISCONNECTION_TIMER
 import org.alter.game.plugin.KotlinPlugin
 import org.alter.game.plugin.PluginRepository
-import org.rsmod.game.coroutines.pause
+import org.rsmod.game.coroutines102.pause
 import kotlin.system.exitProcess
 
 class ShutdownPlugin(

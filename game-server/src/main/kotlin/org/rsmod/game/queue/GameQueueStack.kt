@@ -1,8 +1,8 @@
 package org.rsmod.game.queue
 
 import kotlinx.coroutines.withContext
-import org.rsmod.game.coroutines.GameCoroutineContextElement
-import org.rsmod.game.coroutines.GameCoroutineContinuation
+import org.rsmod.game.coroutines.complete.GameCoroutineSimpleCompletion
+import org.rsmod.game.coroutines102.GameCoroutineContextElement
 import java.util.*
 import kotlin.coroutines.startCoroutine
 
@@ -50,7 +50,7 @@ class GameQueueStack(
         val ctx = pendQueue.poll() ?: return
         val task = GameCoroutineContextElement()
         val block = suspend { withContext(task) { ctx.block() } }
-        block.startCoroutine(GameCoroutineContinuation)
+        block.startCoroutine(GameCoroutineSimpleCompletion)
         currQueue = GameQueue(task)
     }
 

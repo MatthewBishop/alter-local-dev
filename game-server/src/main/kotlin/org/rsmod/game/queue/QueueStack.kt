@@ -3,9 +3,9 @@ package org.rsmod.game.queue
 import kotlinx.coroutines.withContext
 import org.alter.game.model.entity.Npc
 import org.alter.game.model.entity.Player
-import org.rsmod.game.coroutines.GameCoroutineContextElement
-import org.rsmod.game.coroutines.GameCoroutineContinuation
-import org.rsmod.game.coroutines.state.GameCoroutineTimedState
+import org.rsmod.game.coroutines.complete.GameCoroutineSimpleCompletion
+import org.rsmod.game.coroutines102.GameCoroutineContextElement
+import org.rsmod.game.coroutines102.state.GameCoroutineTimedState
 import kotlin.coroutines.startCoroutine
 
 /**
@@ -85,7 +85,7 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
     }
 
     private fun GameCoroutineContextElement.continueSuspension(script: QueueScript) {
-        val isPaused = state() is GameCoroutineTimedState
+        val isPaused = false
         if (!isPaused) player.setSuspendedScript(this)
         else requeueSuspendedScript(script)
     }
@@ -113,7 +113,7 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
 
     private fun GameCoroutineContextElement.runScript(block: suspend () -> Unit): Boolean {
         return try {
-            block.startCoroutine(GameCoroutineContinuation)
+            block.startCoroutine(GameCoroutineSimpleCompletion)
             true
         } catch (e: Exception) {
             e.printStackTrace()
@@ -258,7 +258,7 @@ class NpcQueueStack(private val npc: Npc) : QueueStack {
 
     private fun GameCoroutineContextElement.runScript(block: suspend () -> Unit): Boolean {
         return try {
-            block.startCoroutine(GameCoroutineContinuation)
+            block.startCoroutine(GameCoroutineSimpleCompletion)
             true
         } catch (e: Exception) {
             e.printStackTrace()
