@@ -13,7 +13,7 @@ import kotlin.coroutines.*
  *
  * @author Tom <rspsmods@gmail.com>
  */
-data class QueueTask(val ctx: Any, val priority: TaskPriority) : Continuation<Unit> {
+data class QueueTask(val priority: TaskPriority) : Continuation<Unit> {
     lateinit var coroutine: Continuation<Unit>
 
     /**
@@ -114,22 +114,6 @@ data class QueueTask(val ctx: Any, val priority: TaskPriority) : Continuation<Un
         }
 
     /**
-     * Wait for our [ctx] to reach [tile]. Note that [ctx] MUST be an instance
-     * of [Pawn] and that the height of the [tile] and [Pawn.tile] must be equal,
-     * as well as the x and z coordinates.
-     */
-    suspend fun waitTile(tile: Tile): Unit {
-        val src = (ctx as Pawn).tile
-        wait { src.sameAs(tile) }
-    }
-
-
-    /**
-     * Wait for our [ctx] as [Player] to close the [interfaceId].
-     */
-    suspend fun waitInterfaceClose(interfaceId: Int): Unit = wait { !(ctx as Player).interfaces.isVisible(interfaceId) }
-
-    /**
      * Wait for <strong>any</strong> return value to be available before
      * continuing.
      */
@@ -156,3 +140,19 @@ data class QueueTask(val ctx: Any, val priority: TaskPriority) : Continuation<Un
         val EMPTY_RETURN_VALUE = EmptyReturnValue()
     }
 }
+
+
+/**
+ * Wait for our [ctx] to reach [tile]. Note that [ctx] MUST be an instance
+ * of [Pawn] and that the height of the [tile] and [Pawn.tile] must be equal,
+ * as well as the x and z coordinates.
+ */
+suspend fun QueueTask.waitTile(pawn: Pawn, tile: Tile): Unit {
+    val src = pawn.tile
+    wait { src.sameAs(tile) }
+}
+
+/**
+ * Wait for our [ctx] as [Player] to close the [interfaceId].
+ */
+suspend fun QueueTask.waitInterfaceClose(player: Player, interfaceId: Int): Unit = wait { !player.interfaces.isVisible(interfaceId) }

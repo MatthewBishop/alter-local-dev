@@ -34,6 +34,8 @@ import org.alter.game.model.move.MovementQueue
 import org.alter.game.model.move.moveTo
 import org.alter.game.model.priv.Privilege
 import org.alter.game.model.queue.QueueTask
+import org.alter.game.model.queue.QueueTaskSet
+import org.alter.game.model.queue.impl.PlayerQueueTaskSet
 import org.alter.game.model.skill.SkillSet
 import org.alter.game.model.social.Social
 import org.alter.game.model.timer.ACTIVE_COMBAT_TIMER
@@ -103,6 +105,8 @@ open class Player(world: World) : Pawn(world) {
      * when [pendingLogout] logic is handled.
      */
     @Volatile private var setDisconnectionTimer = false
+
+    override val queues: QueueTaskSet = PlayerQueueTaskSet(this)
 
     val bonds = ItemContainer(BOND_POUCH_KEY)
 

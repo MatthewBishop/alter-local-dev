@@ -16,7 +16,6 @@ import org.alter.game.model.move.MovementQueue
 import org.alter.game.model.queue.QueueTask
 import org.alter.game.model.queue.QueueTaskSet
 import org.alter.game.model.queue.TaskPriority
-import org.alter.game.model.queue.impl.PawnQueueTaskSet
 import org.alter.game.model.timer.*
 import org.alter.game.plugin.Plugin
 import org.alter.game.service.log.LoggerService
@@ -92,7 +91,7 @@ abstract class Pawn(val world: World) : Entity() {
      */
     val timers = TimerMap()
 
-    internal val queues: QueueTaskSet = PawnQueueTaskSet()
+    internal abstract val queues: QueueTaskSet;
 
     /**
      * The equipment bonus for the pawn.

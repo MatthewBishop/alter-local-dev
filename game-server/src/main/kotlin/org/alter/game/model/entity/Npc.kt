@@ -13,6 +13,8 @@ import org.alter.game.model.combat.AttackStyle
 import org.alter.game.model.combat.CombatClass
 import org.alter.game.model.combat.CombatStyle
 import org.alter.game.model.combat.NpcCombatDef
+import org.alter.game.model.queue.QueueTaskSet
+import org.alter.game.model.queue.impl.NpcQueueTaskSet
 
 /**
  * @author Tom <rspsmods@gmail.com>
@@ -149,6 +151,8 @@ class Npc private constructor(val id: Int, world: World, val spawnTile: Tile) : 
     ) {
         NpcInfo(this).setSpotAnim(0, id, delay, height)
     }
+
+    override val queues: QueueTaskSet = NpcQueueTaskSet()
 
     override fun cycle() {
         if (timers.isNotEmpty) {

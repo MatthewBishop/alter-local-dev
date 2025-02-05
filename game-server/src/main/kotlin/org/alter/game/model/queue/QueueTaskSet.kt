@@ -23,7 +23,7 @@ abstract class QueueTaskSet {
         priority: TaskPriority,
         block: suspend QueueTask.(CoroutineScope) -> Unit,
     ) {
-        val task = QueueTask(ctx, priority)
+        val task = QueueTask(priority)
         val suspendBlock = suspend { block(task, CoroutineScope(dispatcher)) }
 
         task.coroutine = suspendBlock.createCoroutine(completion = task)

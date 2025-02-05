@@ -1,8 +1,6 @@
 package org.alter.game.model.queue.impl
 
-import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.QueueTaskSet
-import org.alter.game.model.queue.TaskPriority
 import kotlin.coroutines.resume
 
 /**
@@ -11,14 +9,10 @@ import kotlin.coroutines.resume
  *
  * @author Tom <rspsmods@gmail.com>
  */
-class PawnQueueTaskSet : QueueTaskSet() {
+class NpcQueueTaskSet : QueueTaskSet() {
     override fun cycle() {
         while (true) {
             val task = queue.peekFirst() ?: break
-
-            if (task.priority == TaskPriority.STANDARD && task.ctx is Player && task.ctx.hasMenuOpen()) {
-                break
-            }
 
             if (!task.invoked) {
                 task.invoked = true
@@ -43,5 +37,4 @@ class PawnQueueTaskSet : QueueTaskSet() {
         }
     }
 
-    private fun Player.hasMenuOpen(): Boolean = world.plugins.isMenuOpened(this)
 }
