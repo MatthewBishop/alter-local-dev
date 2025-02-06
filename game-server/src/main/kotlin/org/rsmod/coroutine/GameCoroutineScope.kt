@@ -1,8 +1,7 @@
-package org.rsmod.game.coroutines
+package org.rsmod.coroutine
 
-import org.rsmod.coroutine.GameCoroutine
 import org.rsmod.coroutine.suspension.GameCoroutineSimpleCompletion
-import org.rsmod.game.coroutines.throwable.ScopeCancellationException
+import org.rsmod.coroutine.throwable.ScopeCancellationException
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.startCoroutine
 

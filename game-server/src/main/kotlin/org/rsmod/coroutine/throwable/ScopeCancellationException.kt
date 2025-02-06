@@ -1,4 +1,4 @@
-package org.rsmod.game.coroutines.throwable
+package org.rsmod.coroutine.throwable
 
 import kotlin.coroutines.cancellation.CancellationException
 
