@@ -22,7 +22,7 @@ class GameQueueList internal constructor(
     }
 
     private fun cycleQueues() {
-        queues.forEach { it.task.tryResume() }
+        queues.forEach { it.task.advance() }
         queues.removeIf { it.task.isIdle }
     }
 

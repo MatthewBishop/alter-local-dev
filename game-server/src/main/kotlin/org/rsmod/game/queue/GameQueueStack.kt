@@ -39,7 +39,7 @@ class GameQueueStack(
 
     fun processCurrent() {
         val queue = currQueue ?: return
-        queue.task.tryResume()
+        queue.task.advance()
         if (queue.task.isIdle) {
             discardCurrent()
         }
@@ -56,7 +56,7 @@ class GameQueueStack(
 
     fun <T : Any> submitEvent(value: T) {
         val queue = currQueue ?: return
-        queue.task.submit(value)
+        queue.task.resumeWith(value)
     }
 
     fun discardCurrent() {
