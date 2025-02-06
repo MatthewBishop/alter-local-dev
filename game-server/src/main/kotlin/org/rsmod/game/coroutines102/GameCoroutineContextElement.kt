@@ -13,7 +13,7 @@ import kotlin.reflect.KClass
 
 public class GameCoroutineContextElement : AbstractCoroutineContextElement(CoroutineContextKey) {
 
-    private var coroutine: GameCoroutineSuspension<out Any>? = null
+    private var coroutine: GameCoroutineSuspension<Any>? = null
 
     public val isSuspended: Boolean
         get() = coroutine != null
@@ -34,19 +34,22 @@ public class GameCoroutineContextElement : AbstractCoroutineContextElement(Corou
         throw CancellationException()
     }
 
+    @Suppress("UNCHECKED_CAST")
     public fun pause(ticks: Int, continuation: Continuation<Unit>) {
         val state = TickResumeCondition(ticks)
-        coroutine = GameCoroutineSuspension(continuation, state)
+        coroutine = GameCoroutineSuspension(continuation, state) as GameCoroutineSuspension<Any>
     }
 
+    @Suppress("UNCHECKED_CAST")
     public fun pause(condition: () -> Boolean, continuation: Continuation<Unit>) {
         val state = PredicateResumeCondition(condition)
-        coroutine = GameCoroutineSuspension(continuation, state)
+        coroutine = GameCoroutineSuspension(continuation, state) as GameCoroutineSuspension<Any>
     }
 
+    @Suppress("UNCHECKED_CAST")
     public fun <T : Any> pause(type: KClass<T>, continuation: Continuation<T>) {
         val state = DeferredResumeCondition(type)
-        coroutine = GameCoroutineSuspension(continuation, state)
+        coroutine = GameCoroutineSuspension(continuation, state) as GameCoroutineSuspension<Any>
     }
 
     @Suppress("UNCHECKED_CAST")
