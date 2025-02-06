@@ -3,9 +3,9 @@ package org.rsmod.game.queue
 import kotlinx.coroutines.withContext
 import org.alter.game.model.entity.Npc
 import org.alter.game.model.entity.Player
+import org.rsmod.coroutine.resume.TickResumeCondition
 import org.rsmod.coroutine.suspension.GameCoroutineSimpleCompletion
 import org.rsmod.game.coroutines102.GameCoroutineContextElement
-import org.rsmod.game.coroutines102.state.TickResumeCondition
 import kotlin.coroutines.startCoroutine
 
 /**
