@@ -8,8 +8,12 @@ import kotlin.coroutines.resumeWithException
 import kotlin.reflect.KClass
 import org.rsmod.coroutine.resume.DeferredResumeCondition
 import org.rsmod.coroutine.resume.PredicateResumeCondition
+import org.rsmod.coroutine.resume.TickResumeCondition
 import org.rsmod.coroutine.suspension.GameCoroutineSuspension
+import kotlin.coroutines.RestrictsSuspension
 
+//@Suppress("UNCHECKED_CAST", "MemberVisibilityCanBePrivate")//not in rsmod2 currently
+//@RestrictsSuspension
 public class GameCoroutine(public val debugName: String? = null) {
     public val isIdle: Boolean
         get() = !isSuspended
@@ -57,6 +61,17 @@ public class GameCoroutine(public val debugName: String? = null) {
     }
 
     public fun isAwaitingAny(vararg types: KClass<out Any>): Boolean = types.any(::isAwaiting)
+
+    //Added from older rsmod
+    @Suppress("UNCHECKED_CAST")
+    public suspend fun pause(ticks: Int) {
+        if (ticks <= 0) return
+        suspendCoroutineUninterceptedOrReturn {
+            val condition = TickResumeCondition(ticks)
+            suspension = GameCoroutineSuspension(it, condition) as GameCoroutineSuspension<Any>
+            COROUTINE_SUSPENDED
+        }
+    }
 
     @Suppress("UNCHECKED_CAST")
     public suspend fun pause(resume: () -> Boolean) {

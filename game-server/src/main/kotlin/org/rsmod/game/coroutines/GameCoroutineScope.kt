@@ -1,6 +1,7 @@
 package org.rsmod.game.coroutines
 
-import org.rsmod.game.coroutines.complete.GameCoroutineSimpleCompletion
+import org.rsmod.coroutine.GameCoroutine
+import org.rsmod.coroutine.suspension.GameCoroutineSimpleCompletion
 import org.rsmod.game.coroutines.throwable.ScopeCancellationException
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.startCoroutine
@@ -21,7 +22,7 @@ public class GameCoroutineScope {//not in rsmod2 currently
     }
 
     public fun advance() {
-        _children.forEach { it.resume() }
+        _children.forEach { it.advance() }
         _children.removeIf { it.isIdle }
     }
 

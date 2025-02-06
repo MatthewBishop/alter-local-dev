@@ -1,7 +1,7 @@
 package org.rsmod.game.queue
 
 import kotlinx.coroutines.withContext
-import org.rsmod.game.coroutines.complete.GameCoroutineSimpleCompletion
+import org.rsmod.coroutine.suspension.GameCoroutineSimpleCompletion
 import org.rsmod.game.coroutines102.GameCoroutineContextElement
 import java.util.*
 import kotlin.coroutines.startCoroutine

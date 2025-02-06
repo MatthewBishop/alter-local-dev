@@ -3,9 +3,9 @@ package org.rsmod.game.queue
 import kotlinx.coroutines.withContext
 import org.alter.game.model.entity.Npc
 import org.alter.game.model.entity.Player
-import org.rsmod.game.coroutines.complete.GameCoroutineSimpleCompletion
+import org.rsmod.coroutine.suspension.GameCoroutineSimpleCompletion
 import org.rsmod.game.coroutines102.GameCoroutineContextElement
-import org.rsmod.game.coroutines102.state.GameCoroutineTimedState
+import org.rsmod.game.coroutines102.state.TickResumeCondition
 import kotlin.coroutines.startCoroutine
 
 /**
@@ -91,7 +91,7 @@ class PlayerQueueStack(private val player: Player) : QueueStack {
     }
 
     private fun GameCoroutineContextElement.requeueSuspendedScript(script: QueueScript) {
-        val state = state() as? GameCoroutineTimedState
+        val state = state() as? TickResumeCondition
         val delay = state?.ticks ?: 0
         state?.ticks = 1
         queue(script.type, delay, script.label) {
@@ -230,13 +230,13 @@ class NpcQueueStack(private val npc: Npc) : QueueStack {
     }
 
     private fun GameCoroutineContextElement.continueSuspension(script: QueueScript) {
-        val isPaused = state() is GameCoroutineTimedState
+        val isPaused = state() is TickResumeCondition
         if (!isPaused) npc.setSuspendedScript(this)
         requeueSuspendedScript(script)
     }
 
     private fun GameCoroutineContextElement.requeueSuspendedScript(script: QueueScript) {
-        val state = state() as? GameCoroutineTimedState
+        val state = state() as? TickResumeCondition
         val delay = state?.ticks ?: 0
         state?.ticks = 1
         queue(delay, script.label) {
