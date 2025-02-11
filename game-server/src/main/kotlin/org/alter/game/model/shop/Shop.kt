@@ -63,8 +63,24 @@ data class Shop(
     }
 
     fun cycle(world: World) {
-        var refresh = false
+        var refresh = refresh()
 
+        if (refresh) {
+            refresh(world)
+        }
+        cycle()
+    }
+
+    private fun cycle() {
+        currentCycle++
+
+        if (currentCycle == Int.MAX_VALUE) {
+            currentCycle = 0
+        }
+    }
+
+    private fun refresh(): Boolean {
+        var refresh = false;
         for (i in 0 until items.size) {
             val item = items[i] ?: continue
             if (item.currentAmount != item.amount && currentCycle % item.resupplyCycles == 0) {
@@ -87,16 +103,7 @@ data class Shop(
                 refresh = true
             }
         }
-
-        if (refresh) {
-            refresh(world)
-        }
-
-        currentCycle++
-
-        if (currentCycle == Int.MAX_VALUE) {
-            currentCycle = 0
-        }
+        return refresh
     }
 
     override fun equals(other: Any?): Boolean {

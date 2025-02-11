@@ -1,9 +1,6 @@
 package org.alter.game.model.skill
 
 import dev.openrune.cache.CacheManager
-import org.alter.game.model.World
-import org.bson.Document
-import javax.print.Doc
 
 /**
  * Holds all [Skill] data for a player.

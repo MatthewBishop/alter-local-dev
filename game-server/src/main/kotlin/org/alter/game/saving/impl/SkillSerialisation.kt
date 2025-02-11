@@ -9,7 +9,7 @@ import org.bson.Document
 class SkillSerialisation(override val name: String = "skills") : DocumentHandler {
 
     override fun fromDocument(client: Client, doc: Document) = doc.forEach { _, skillDoc ->
-        client.getSkills().setSkill(Skill.fromDocument(skillDoc as Document))
+        client.getSkills().setSkill(fromDocument(skillDoc as Document))
     }
 
     override fun asDocument(client: Client): Document {
@@ -22,4 +22,16 @@ class SkillSerialisation(override val name: String = "skills") : DocumentHandler
         }
     }
 
+    fun fromDocument(doc: Document) : Skill {
+        return Skill(doc.getInteger("id"),doc.getDouble("xp"),doc.getInteger("level"))
+    }
+
+
+    fun Skill.asDocument(): Document {
+        val doc = Document()
+        doc.append("id",id)
+        doc.append("level",currentLevel)
+        doc.append("xp",xp)
+        return doc
+    }
 }

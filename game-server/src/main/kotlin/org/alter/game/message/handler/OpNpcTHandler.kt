@@ -39,7 +39,7 @@ class OpNpcTHandler : MessageHandler<OpNpcT> {
          *
          */
         if (child == 0) {
-            if (!client.world.plugins.executeItemOnNpc(client, npc.id, verify)) {
+            if (client.world.plugins.executeItemOnNpc(client, npc.id, verify)) {
                 if (client.world.devContext.debugItemActions) {
                     client.writeMessage("Unhandled item on npc [ $verify on ${npc.id}] ] ")
                 }

@@ -18,8 +18,7 @@ class PrivilegeSet : Iterable<Privilege> {
 
     override fun iterator(): Iterator<Privilege> = values.iterator()
 
-    fun load(properties: ServerProperties) {
-        val privilegeDefinitions = properties.get<ArrayList<*>>("privileges")!!
+    fun load(privilegeDefinitions: ArrayList<*>) {
         val definitions = mutableListOf<Privilege>()
         privilegeDefinitions.forEach { struct ->
             val values = struct as LinkedHashMap<*, *>

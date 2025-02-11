@@ -22,6 +22,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.text.DecimalFormat
+import java.util.ArrayList
 import java.util.concurrent.TimeUnit
 
 /**
@@ -30,7 +31,7 @@ import java.util.concurrent.TimeUnit
  * @author Tom <rspsmods@gmail.com>
  */
 @OptIn(ExperimentalStdlibApi::class)
-class Server {
+class Server {//
     /**
      * The properties specific to our API.
      */
@@ -175,7 +176,7 @@ class Server {
          * Load the privileges for the game.
          */
         individualStopwatch.reset().start()
-        world.privileges.load(gameProperties)
+        world.privileges.load(gameProperties.get<ArrayList<*>>("privileges")!!)
         logger.info { "Loaded ${world.privileges.size()} privilege levels in ${individualStopwatch.elapsed(TimeUnit.MILLISECONDS)}ms." }
 
         /*

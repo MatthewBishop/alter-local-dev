@@ -4,6 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.alter.game.model.container.ItemContainer
 import org.alter.game.model.entity.Client
 import org.alter.game.model.item.Item
+import org.alter.game.model.item.ItemAttribute
 import org.alter.game.saving.DocumentHandler
 import org.bson.Document
 
@@ -25,7 +26,7 @@ class ContainersSerialisation(override val name: String = "containers") : Docume
                 itemsList.forEach { (slotString, itemDoc) ->
                     val slot = slotString.toIntOrNull()
                     if (slot != null) {
-                        val item = Item.fromDocument(itemDoc as Document)
+                        val item = fromDocument(itemDoc as Document)
                         container[slot] = item
                     }
                 }
@@ -38,7 +39,7 @@ class ContainersSerialisation(override val name: String = "containers") : Docume
             client.getPersistentContainers().forEach { container ->
                 val itemsDoc = Document()
                 container.items.forEach { (slot, item) ->
-                    itemsDoc.append(slot.toString(), item.asDocument())
+                    itemsDoc.append(slot.toString(), asDocument(item))
                 }
                 put(container.name, itemsDoc)
             }
@@ -59,4 +60,34 @@ class ContainersSerialisation(override val name: String = "containers") : Docume
 
     data class PersistentContainer(val name: String, val items: Map<Int, Item>)
 
+    companion object {
+        fun fromDocument(doc: Document): Item {
+            val id = doc.getInteger("id")
+            val amount = doc.getInteger("amount")
+            val item = Item(id, amount)
+
+            val attributesDoc = doc.get("attributes", Document::class.java)
+            attributesDoc?.forEach { (key, value) ->
+                if (value is Int) {
+                    val attribute = ItemAttribute.valueOf(key)
+                    item.putAttr(attribute, value)
+                }
+            }
+
+            return item
+        }
+
+        fun asDocument(item: Item): Document {
+            return Document("id", item.id).apply {
+                append("amount", item.amount)
+
+                if (item.attr.isNotEmpty()) {
+                    val attributesDoc = item.attr.map { (attribute, value) ->
+                        attribute.name to value
+                    }.toMap()
+                    append("attributes", attributesDoc)
+                }
+            }
+        }
+    }
 }
