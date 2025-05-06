@@ -6,6 +6,21 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 /**
  * @author Tom <rspsmods@gmail.com>
  */
+val Prayer.named: String
+    get() = PrayerDefinitions[this].name
+
+val Prayer.child: Int
+    get() = PrayerDefinitions[this].child
+
+val Prayer.quickPrayerSlot: Int
+    get() = PrayerDefinitions[this].quickPrayerSlot
+
+val Prayer.level: Int
+    get() = PrayerDefinitions[this].level
+
+val Prayer.sound: Int
+    get() = PrayerDefinitions[this].sound
+
 object PrayerD {
 
     lateinit var overhead: List<Prayer>
@@ -210,36 +225,5 @@ class Prayer(
     val varbit: Int,
     val defenceLevel: Int = 1,
     val drainEffect: Int,
-) {
-    private val def: PrayerDef by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        val params = CacheManager.getItem(item).params!!
-        PrayerDef(
-            name = params.get(1752).toString(),
-            child = (params.get(1751) as Int) and 0xFFFF,
-            quickPrayerSlot = params.get(630) as Int,
-            level = params.get(1753) as Int,
-            sound = params.get(1755) as Int
-        )
-    }
-
-    val named: String
-        get() = def.name
-
-    val child: Int
-        get() = def.child
-
-    val quickPrayerSlot: Int
-        get() = def.quickPrayerSlot
-
-    val level: Int
-        get() = def.level
-
-    val sound: Int
-        get() = def.sound
-
-    override fun toString(): String {
-        return "Prayer(item=$item, named='$named', child=$child, quickPrayerSlot=$quickPrayerSlot, varbit=$varbit, level=$level, defenceLevel=$defenceLevel, sound=$sound, drainEffect=$drainEffect})"
-    }
-
-}
+)
 
