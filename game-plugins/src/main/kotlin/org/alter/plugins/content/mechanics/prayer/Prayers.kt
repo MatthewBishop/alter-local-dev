@@ -91,7 +91,7 @@ object Prayers {
         if (!isActive(p, prayer)) {
             val others =
                 PrayerDefinitions.values.filter { other ->
-                    prayer != other && PrayerDefinitions.get(prayer).contains(other)
+                    prayer != other && PrayerDefinitions.getCollisions(prayer).contains(other)
                 }
             others.forEach { other ->
                 if (p.getVarbit(other.varbit) != 0) {
@@ -171,7 +171,7 @@ object Prayers {
                 if (checkRequirements(player,this, prayer)) {
                     val others =
                         PrayerDefinitions.values.filter { other ->
-                            prayer != other && PrayerDefinitions.get(prayer).contains(other)
+                            prayer != other && PrayerDefinitions.getCollisions(prayer).contains(other)
                         }
                     others.forEach { other ->
                         val otherEnabled = (player.getVarp(SELECTED_QUICK_PRAYERS_VARP) and (1 shl other.quickPrayerSlot)) != 0

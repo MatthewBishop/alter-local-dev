@@ -6,7 +6,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 object PrayerDefinitions {
 
     lateinit var values: List<Prayer>
-    fun get(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
+    fun getCollisions(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
 
     fun isOverhead(prayer: Prayer): Boolean = overhead.contains(prayer)
 
