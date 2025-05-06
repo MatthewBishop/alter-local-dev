@@ -61,7 +61,7 @@ object Prayers {
             return
         } else if (!checkRequirements(p, it, prayer)) {
             return
-        } else if (prayer.group == PrayerGroup.OVERHEAD && p.timers.has(DISABLE_OVERHEADS)) {
+        } else if (prayer.isOverhead && p.timers.has(DISABLE_OVERHEADS)) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             p.message("You cannot use overhead prayers right now.")
             return
@@ -89,8 +89,7 @@ object Prayers {
         if (!isActive(p, prayer)) {
             val others =
                 Prayer.values.filter { other ->
-                    prayer != other && other.group != null &&
-                        (prayer.group == other.group || prayer.overlap.contains(other.group))
+                    prayer != other && Prayer.get(prayer).contains(other)
                 }
             others.forEach { other ->
                 if (p.getVarbit(other.varbit) != 0) {
@@ -170,8 +169,7 @@ object Prayers {
                 if (checkRequirements(player,this, prayer)) {
                     val others =
                         Prayer.values.filter { other ->
-                            prayer != other && other.group != null &&
-                                (prayer.group == other.group || prayer.overlap.contains(other.group))
+                            prayer != other && Prayer.get(prayer).contains(other)
                         }
                     others.forEach { other ->
                         val otherEnabled = (player.getVarp(SELECTED_QUICK_PRAYERS_VARP) and (1 shl other.quickPrayerSlot)) != 0

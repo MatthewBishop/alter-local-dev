@@ -12,207 +12,155 @@ enum class Prayer(
     val varbit: Int,
     val defenceLevel: Int = 1,
     val drainEffect: Int,
-    val group: PrayerGroup?,
-    vararg val overlap: PrayerGroup,
 ) {
     THICK_SKIN(
         item = 20803,
         varbit = 4104,
         drainEffect = 3,
-        group = PrayerGroup.DEFENCE,
-        overlap = arrayOf(PrayerGroup.COMBAT),
     ),
 
     BURST_OF_STRENGTH(
         item = 20804,
         varbit = 4105,
         drainEffect = 3,
-        group = PrayerGroup.STRENGTH,
-        overlap = arrayOf(PrayerGroup.RANGED, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     CLARITY_OF_THOUGHT(
         item = 20805,
         varbit = 4106,
         drainEffect = 3,
-        group = PrayerGroup.ATTACK,
-        overlap = arrayOf(PrayerGroup.RANGED, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     SHARP_EYE(
         item = 20821,
         varbit = 4122,
         drainEffect = 3,
-        group = PrayerGroup.RANGED,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     MYSTIC_WILL(
         item = 20822,
         varbit = 4123,
         drainEffect = 3,
-        group = PrayerGroup.MAGIC,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.RANGED, PrayerGroup.COMBAT),
     ),
 
     ROCK_SKIN(
         item = 20806,
         varbit = 4107,
         drainEffect = 6,
-        group = PrayerGroup.DEFENCE,
-        overlap = arrayOf(PrayerGroup.COMBAT),
     ),
 
     SUPERHUMAN_STRENGTH(
         item = 20807,
         varbit = 4108,
         drainEffect = 6,
-        group = PrayerGroup.STRENGTH,
-        overlap = arrayOf(PrayerGroup.RANGED, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     IMPROVED_REFLEXES(
         item = 20808,
         varbit = 4109,
         drainEffect = 6,
-        group = PrayerGroup.ATTACK,
-        overlap = arrayOf(PrayerGroup.RANGED, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     RAPID_RESTORE(
         item = 20809,
         varbit = 4110,
         drainEffect = 1,
-        group = null,
-        overlap = arrayOf(),
     ),
 
     RAPID_HEAL(
         item = 20810,
         varbit = 4111,
         drainEffect = 2,
-        group = null,
-        overlap = arrayOf(),
     ),
 
     PROTECT_ITEM(
         item = 20811,
         varbit = 4112,
         drainEffect = 2,
-        group = null,
-        overlap = arrayOf(),
     ),
 
     HAWK_EYE(
         item = 20823,
         varbit = 4124,
         drainEffect = 6,
-        group = PrayerGroup.RANGED,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     MYSTIC_LORE(
         item = 20824,
         varbit = 4125,
         drainEffect = 6,
-        group = PrayerGroup.MAGIC,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.RANGED, PrayerGroup.COMBAT),
     ),
 
     STEEL_SKIN(
         item = 20812,
         varbit = 4113,
         drainEffect = 12,
-        group = PrayerGroup.DEFENCE,
-        overlap = arrayOf(PrayerGroup.COMBAT),
     ),
 
     ULTIMATE_STRENGTH(
         item = 20813,
         varbit = 4114,
         drainEffect = 12,
-        group = PrayerGroup.STRENGTH,
-        overlap = arrayOf(PrayerGroup.RANGED, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     INCREDIBLE_REFLEXES(
         item = 20814,
         varbit = 4115,
         drainEffect = 12,
-        group = PrayerGroup.ATTACK,
-        overlap = arrayOf(PrayerGroup.RANGED, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     PROTECT_FROM_MAGIC(
         item = 20815,
         varbit = 4116,
         drainEffect = 12,
-        group = PrayerGroup.OVERHEAD,
-        overlap = arrayOf(),
     ),
 
     PROTECT_FROM_MISSILES(
         item = 20816,
         varbit = 4117,
         drainEffect = 12,
-        group = PrayerGroup.OVERHEAD,
-        overlap = arrayOf(),
     ),
 
     PROTECT_FROM_MELEE(
         item = 20817,
         varbit = 4118,
         drainEffect = 12,
-        group = PrayerGroup.OVERHEAD,
-        overlap = arrayOf(),
     ),
 
     EAGLE_EYE(
         item = 20825,
         varbit = 4126,
         drainEffect = 12,
-        group = PrayerGroup.RANGED,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.MAGIC, PrayerGroup.COMBAT),
     ),
 
     MYSTIC_MIGHT(
         item = 20826,
         varbit = 4127,
         drainEffect = 12,
-        group = PrayerGroup.MAGIC,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.RANGED, PrayerGroup.COMBAT),
     ),
 
     RETRIBUTION(
         item = 20818,
         varbit = 4119,
         drainEffect = 3,
-        group = PrayerGroup.OVERHEAD,
-        overlap = arrayOf(),
     ),
 
     REDEMPTION(
         item = 20819,
         varbit = 4120,
         drainEffect = 6,
-        group = PrayerGroup.OVERHEAD,
-        overlap = arrayOf(),
     ),
 
     SMITE(
         item = 20820,
         varbit = 4121,
         drainEffect = 18,
-        group = PrayerGroup.OVERHEAD,
-        overlap = arrayOf(),
     ),
 
     PRESERVE(
         item = 20831,
         varbit = 5466,
         drainEffect = 3,
-        group = null,
-        overlap = arrayOf(),
     ),
 
     CHIVALRY(
@@ -220,8 +168,6 @@ enum class Prayer(
         varbit = 4128,
         defenceLevel = 65,
         drainEffect = 24,
-        group = PrayerGroup.COMBAT,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.DEFENCE, PrayerGroup.RANGED, PrayerGroup.MAGIC),
     ),
 
     PIETY(
@@ -229,8 +175,6 @@ enum class Prayer(
         varbit = 4129,
         defenceLevel = 70,
         drainEffect = 24,
-        group = PrayerGroup.COMBAT,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.DEFENCE, PrayerGroup.RANGED, PrayerGroup.MAGIC),
     ),
 
     RIGOUR(
@@ -238,8 +182,6 @@ enum class Prayer(
         varbit = 5464,
         defenceLevel = 70,
         drainEffect = 24,
-        group = PrayerGroup.COMBAT,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.DEFENCE, PrayerGroup.RANGED, PrayerGroup.MAGIC),
     ),
 
     AUGURY(
@@ -247,11 +189,10 @@ enum class Prayer(
         varbit = 5465,
         defenceLevel = 70,
         drainEffect = 24,
-        group = PrayerGroup.COMBAT,
-        overlap = arrayOf(PrayerGroup.ATTACK, PrayerGroup.STRENGTH, PrayerGroup.DEFENCE, PrayerGroup.RANGED, PrayerGroup.MAGIC),
     ),
     ;
 
+    val isOverhead: Boolean
     val named: String
     val child: Int
     val quickPrayerSlot: Int
@@ -291,6 +232,7 @@ enum_4956-only old prayers
         val isDefense = quickPrayerSlot in defenceEnum.values
         val overheadEnum = CacheManager.getEnum(869)
         val isOverhead = quickPrayerSlot in overheadEnum.values
+        this.isOverhead = isOverhead
         println(named)
         println("""
     |Prayers status:
@@ -299,14 +241,14 @@ enum_4956-only old prayers
     |  Defense:  $isDefense
     |  Overhead: $isOverhead
 """.trimMargin())
-        println(group)
-        println(overlap.contentToString())
         println("--------")
     }
 
     companion object {
         val values = enumValues<Prayer>()
         val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
+
+        operator fun get(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
 
         init {
             Prayer.collisions.putAll(Prayer.loadMappedCollisions(Prayer.values.toList()))
@@ -334,7 +276,7 @@ enum_4956-only old prayers
                     collision += overhead
                 }
                 if (collision.isNotEmpty()) {
-                    collisions[prayer.quickPrayerSlot] = collision.distinct()
+                    collisions[prayer.quickPrayerSlot] = collision.distinct() //toMutableSet().toList()
                 }
             }
             return collisions
@@ -353,6 +295,6 @@ enum_4956-only old prayers
     }
 
     override fun toString(): String {
-        return "Prayer(item=$item, named='$named', child=$child, quickPrayerSlot=$quickPrayerSlot, varbit=$varbit, level=$level, defenceLevel=$defenceLevel, sound=$sound, drainEffect=$drainEffect, group=$group, overlap=${overlap.contentToString()})"
+        return "Prayer(item=$item, named='$named', child=$child, quickPrayerSlot=$quickPrayerSlot, varbit=$varbit, level=$level, defenceLevel=$defenceLevel, sound=$sound, drainEffect=$drainEffect})"
     }
 }
