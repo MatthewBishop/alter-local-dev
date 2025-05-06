@@ -13,6 +13,8 @@ import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.QueueTask
 import org.alter.game.model.timer.TimerKey
 import org.alter.game.plugin.Plugin
+import org.alter.plugins.content.mechanics.prayer.data.Prayer
+import org.alter.plugins.content.mechanics.prayer.data.PrayerDefinitions
 
 object Prayers {
     private val PRAYER_DRAIN_COUNTER = AttributeKey<Int>()
@@ -61,7 +63,7 @@ object Prayers {
             return
         } else if (!checkRequirements(p, it, prayer)) {
             return
-        } else if (PrayerD.overhead.contains(prayer) && p.timers.has(DISABLE_OVERHEADS)) {
+        } else if (PrayerDefinitions.overhead.contains(prayer) && p.timers.has(DISABLE_OVERHEADS)) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             p.message("You cannot use overhead prayers right now.")
             return
@@ -88,8 +90,8 @@ object Prayers {
     ) {
         if (!isActive(p, prayer)) {
             val others =
-                PrayerD.values.filter { other ->
-                    prayer != other && PrayerD.get(prayer).contains(other)
+                PrayerDefinitions.values.filter { other ->
+                    prayer != other && PrayerDefinitions.get(prayer).contains(other)
                 }
             others.forEach { other ->
                 if (p.getVarbit(other.varbit) != 0) {
@@ -168,8 +170,8 @@ object Prayers {
             if (!enabled) {
                 if (checkRequirements(player,this, prayer)) {
                     val others =
-                        PrayerD.values.filter { other ->
-                            prayer != other && PrayerD.get(prayer).contains(other)
+                        PrayerDefinitions.values.filter { other ->
+                            prayer != other && PrayerDefinitions.get(prayer).contains(other)
                         }
                     others.forEach { other ->
                         val otherEnabled = (player.getVarp(SELECTED_QUICK_PRAYERS_VARP) and (1 shl other.quickPrayerSlot)) != 0
@@ -304,5 +306,5 @@ object Prayers {
         }
     }
 
-    private fun calculateDrainRate(p: Player): Int = PrayerD.values.filter { isActive(p, it) }.sumOf { it.drainEffect }
+    private fun calculateDrainRate(p: Player): Int = PrayerDefinitions.values.filter { isActive(p, it) }.sumOf { it.drainEffect }
 }

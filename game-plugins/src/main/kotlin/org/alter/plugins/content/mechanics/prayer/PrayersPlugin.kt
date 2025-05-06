@@ -5,6 +5,7 @@ import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
 import org.alter.game.plugin.*
+import org.alter.plugins.content.mechanics.prayer.data.PrayerDefinitions
 
 class PrayersPlugin(
     r: PluginRepository,
@@ -13,7 +14,7 @@ class PrayersPlugin(
 ) : KotlinPlugin(r, world, server) {
         
     init {
-        PrayerD.load()
+        PrayerDefinitions.load()
         onPlayerDeath {
             Prayers.deactivateAll(player)
         }
@@ -28,7 +29,7 @@ class PrayersPlugin(
         /**
          * Activate prayers.
          */
-        PrayerD.values.forEach { prayer ->
+        PrayerDefinitions.values.forEach { prayer ->
             onButton(interfaceId = 541, component = prayer.child) {
                 player.queue {
                     Prayers.toggle(player, this, prayer)
@@ -61,7 +62,7 @@ class PrayersPlugin(
          */
         onButton(interfaceId = 77, component = 4) {
             val slot = player.getInteractingSlot()
-            val prayer = PrayerD.values.firstOrNull { prayer -> prayer.quickPrayerSlot == slot } ?: return@onButton
+            val prayer = PrayerDefinitions.values.firstOrNull { prayer -> prayer.quickPrayerSlot == slot } ?: return@onButton
             Prayers.selectQuickPrayer(this, prayer)
         }
 
