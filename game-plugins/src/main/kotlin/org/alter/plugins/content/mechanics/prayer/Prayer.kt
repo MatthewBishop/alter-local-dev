@@ -260,21 +260,11 @@ enum class Prayer(
         val item = CacheManager.getItem(item)
         val params = item.params!!
         this.named = params.get(1752).toString()
-        this.child = (params.get(1751) as Int).componentId
+        this.child = (params.get(1751) as Int) and 0xFFFF
         this.quickPrayerSlot = params.get(630) as Int
         this.level = params.get(1753) as Int
         this.sound = params.get(1755) as Int
     }
-
-    private val Int.componentId: Int
-        get() {
-            val value = this and 0xFFFF
-            return if (value == 0xFFFF) {
-                -1
-            } else {
-                value
-            }
-        }
 
     companion object {
         val values = enumValues<Prayer>()
