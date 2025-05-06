@@ -1,7 +1,6 @@
 package org.alter.plugins.content.mechanics.prayer
 
 import dev.openrune.cache.CacheManager
-import dev.openrune.cache.filestore.definition.data.EnumType
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 
 /**
@@ -170,10 +169,10 @@ object PrayerD {
     }
 
     private fun loadMappedCollisions(prayers: Iterable<Prayer>): Map<Int, List<Prayer>> {
-        val attack = load(prayers, CacheManager.getEnum(866))
-        val strength = load(prayers, CacheManager.getEnum(867))
-        val defence = load(prayers, CacheManager.getEnum(868))
-        overhead = load(prayers, CacheManager.getEnum(869))
+        val attack = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(866).values.keys }
+        val strength = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(867).values.keys }
+        val defence = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(868).values.keys }
+        overhead = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(869).values.keys }
 
         val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
         for (prayer in prayers) {
@@ -196,11 +195,15 @@ object PrayerD {
         }
         return collisions
     }
-
-    private fun load(prayers: Iterable<Prayer>, enumType: EnumType): List<Prayer> =
-        prayers.filter { it.quickPrayerSlot in enumType.values.keys }
-
 }
+
+data class PrayerDef(
+    val name: String,
+    val child: Int,
+    val quickPrayerSlot: Int,
+    val level: Int,
+    val sound: Int
+)
 
 class Prayer(
     val item: Int,
