@@ -23,11 +23,10 @@ object PrayerNew {
             val item = CacheManager.getItem(prayer.item)
             val params = item.params!!
             println(params)
-            val component: Int = (params.get(1751) as Int?)!!
-            val comp = CombinedId(component).componentId
-            println(comp)
-            println(prayer.child)
-            if(comp != prayer.child)
+            val name: String = (params.get(1752).toString())
+            println(name)
+            println(prayer.named)
+            if(name != prayer.named)
                 println("MISS")
             else
                 println("HIT")
