@@ -38,5 +38,9 @@ object PrayerNew {
             else
                 println("HIT")
         }
+        println()
+        Prayer.collisions.entries.forEach {
+            println(it)
+        }
     }
 }

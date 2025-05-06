@@ -1,6 +1,7 @@
 package org.alter.plugins.content.mechanics.prayer
 
 import dev.openrune.cache.CacheManager
+import dev.openrune.cache.filestore.definition.data.EnumType
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 
 /**
@@ -306,6 +307,49 @@ enum_4956-only old prayers
     companion object {
         val values = enumValues<Prayer>()
         val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
+
+        init {
+            Prayer.collisions.putAll(Prayer.loadMappedCollisions(Prayer.values.toList()))
+        }
+
+        private fun loadMappedCollisions(prayers: Iterable<Prayer>): Map<Int, List<Prayer>> {
+            val attack = load(prayers, CacheManager.getEnum(866))
+            val strength = load(prayers, CacheManager.getEnum(867))
+            val defence = load(prayers, CacheManager.getEnum(868))
+            val overhead = load(prayers, CacheManager.getEnum(869))
+
+            val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
+            for (prayer in prayers) {
+                val collision = mutableListOf<Prayer>()
+                if (prayer in attack) {
+                    collision += attack
+                }
+                if (prayer in strength) {
+                    collision += strength
+                }
+                if (prayer in defence) {
+                    collision += defence
+                }
+                if (prayer in overhead) {
+                    collision += overhead
+                }
+                if (collision.isNotEmpty()) {
+                    collisions[prayer.quickPrayerSlot] = collision.distinct()
+                }
+            }
+            return collisions
+        }
+
+        private fun load(prayers: Iterable<Prayer>, enumType: EnumType): List<Prayer> {
+            val enum: Int2ObjectOpenHashMap<Any> = enumType.values
+            val ids = hashSetOf<Int>()
+            for ((id, flag) in enum) {
+//                if (flag) { //TODO ADVO: Not needed since all values are true.
+                    ids += id
+//                }
+            }
+            return prayers.filter { it.quickPrayerSlot in ids }
+        }
     }
 
     override fun toString(): String {
