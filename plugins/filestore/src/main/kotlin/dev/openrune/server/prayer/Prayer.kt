@@ -1,4 +1,4 @@
-package org.alter.plugins.content.mechanics.prayer.data
+package dev.openrune.server.prayer
 
 data class Prayer(
     val item: Int,

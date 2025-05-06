@@ -5,7 +5,7 @@ import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
 import org.alter.game.plugin.*
-import org.alter.plugins.content.mechanics.prayer.data.PrayerDefinitions
+import dev.openrune.server.prayer.PrayerDefinitions
 
 class PrayersPlugin(
     r: PluginRepository,

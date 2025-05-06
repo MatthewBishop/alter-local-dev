@@ -13,8 +13,8 @@ import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.QueueTask
 import org.alter.game.model.timer.TimerKey
 import org.alter.game.plugin.Plugin
-import org.alter.plugins.content.mechanics.prayer.data.Prayer
-import org.alter.plugins.content.mechanics.prayer.data.PrayerDefinitions
+import dev.openrune.server.prayer.Prayer
+import dev.openrune.server.prayer.PrayerDefinitions
 
 object Prayers {
     private val PRAYER_DRAIN_COUNTER = AttributeKey<Int>()

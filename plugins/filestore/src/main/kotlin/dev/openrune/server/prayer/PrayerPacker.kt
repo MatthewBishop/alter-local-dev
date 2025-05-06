@@ -1,4 +1,4 @@
-package org.alter.plugins.content.mechanics.prayer.data
+package dev.openrune.server.prayer
 
 import dev.openrune.cache.CacheManager
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap
