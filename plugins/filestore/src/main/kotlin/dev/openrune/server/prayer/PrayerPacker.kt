@@ -26,11 +26,11 @@ object PrayerPacker {
      *  - 65535: Prayer point drain amount
      */
     fun pack() {
-        prayer(item = 20803, varbit = 4104, drainEffect = 3)
-        prayer(item = 20804, varbit = 4105, drainEffect = 3)
-        prayer(item = 20805, varbit = 4106, drainEffect = 3)
-        prayer(item = 20821, varbit = 4122, drainEffect = 3)
-        prayer(item = 20822, varbit = 4123, drainEffect = 3)
+        prayer(item = 20803, varbit = 4104, drainEffect = 1)
+        prayer(item = 20804, varbit = 4105, drainEffect = 1)
+        prayer(item = 20805, varbit = 4106, drainEffect = 1)
+        prayer(item = 20821, varbit = 4122, drainEffect = 1)
+        prayer(item = 20822, varbit = 4123, drainEffect = 1)
         prayer(item = 20806, varbit = 4107, drainEffect = 6)
         prayer(item = 20807, varbit = 4108, drainEffect = 6)
         prayer(item = 20808, varbit = 4109, drainEffect = 6)
