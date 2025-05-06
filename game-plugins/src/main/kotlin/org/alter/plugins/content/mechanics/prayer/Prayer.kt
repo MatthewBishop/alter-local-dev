@@ -1,6 +1,7 @@
 package org.alter.plugins.content.mechanics.prayer
 
 import dev.openrune.cache.CacheManager
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 
 /**
  * @author Tom <rspsmods@gmail.com>
@@ -263,16 +264,16 @@ enum_3342-mystic vigour
 enum_3343-deadeye+mystic vigour
 enum_4956-only old prayers
          */
-        val varbitData = CacheManager.getVarbit(varbit)
-        val prayerData = CacheManager.getEnum(4956)
-        val itemId: Int = (prayerData.values.filter { it.key == varbitData.startBit }.values.toList().firstOrNull()?:-1) as Int
+//        val varbitData = CacheManager.getVarbit(varbit)
+//        val prayerData = CacheManager.getEnum(4956)
+//        val itemId: Int = (prayerData.values.filter { it.key == varbitData.startBit }.values.toList().firstOrNull()?:-1) as Int
         //this hits.
-        println(itemId)
-        println(item)
-        if(itemId != item)
-            println("MISS")
-        else
-            println("HIT")
+//        println(itemId)
+//        println(item)
+//        if(itemId != item)
+//            println("MISS")
+//        else
+//            println("HIT")
         val item = CacheManager.getItem(item)
         val params = item.params!!
         this.named = params.get(1752).toString()
@@ -281,14 +282,30 @@ enum_4956-only old prayers
         this.level = params.get(1753) as Int
         this.sound = params.get(1755) as Int
 
-//        val overheadEnum = CacheManager.getEnum(869)
-//        val isOverhead = overheadEnum.values.filter { it.key == quickPrayerSlot }.values.toList().firstOrNull() == 1
-//        println(isOverhead)
-//        println(group)
+        val attackEnum = CacheManager.getEnum(866)
+        val isAttack = quickPrayerSlot in attackEnum.values
+        val strengthEnum = CacheManager.getEnum(867)
+        val isStrength = quickPrayerSlot in strengthEnum.values
+        val defenceEnum = CacheManager.getEnum(868)
+        val isDefense = quickPrayerSlot in defenceEnum.values
+        val overheadEnum = CacheManager.getEnum(869)
+        val isOverhead = quickPrayerSlot in overheadEnum.values
+        println(named)
+        println("""
+    |Prayers status:
+    |  Attack:   $isAttack
+    |  Strength: $isStrength
+    |  Defense:  $isDefense
+    |  Overhead: $isOverhead
+""".trimMargin())
+        println(group)
+        println(overlap.contentToString())
+        println("--------")
     }
 
     companion object {
         val values = enumValues<Prayer>()
+        val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
     }
 
     override fun toString(): String {
