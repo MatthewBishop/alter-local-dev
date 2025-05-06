@@ -9,46 +9,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
  */
 object PrayerD {
 
-    val PROTECT_ITEM = Prayer(
-        item = 20811,
-        varbit = 4112,
-        drainEffect = 2,
-    )
-
-    val PRESERVE = Prayer(
-        item = 20831,
-        varbit = 5466,
-        drainEffect = 3,
-    )
-
-    val CHIVALRY = Prayer(
-        item = 20828,
-        varbit = 4128,
-        defenceLevel = 65,
-        drainEffect = 24,
-    )
-
-    val PIETY = Prayer(
-        item = 20829,
-        varbit = 4129,
-        defenceLevel = 70,
-        drainEffect = 24,
-    )
-
-    val RIGOUR = Prayer(
-        item = 20827,
-        varbit = 5464,
-        defenceLevel = 70,
-        drainEffect = 24,
-    )
-
-    val AUGURY = Prayer(
-        item = 20830,
-        varbit = 5465,
-        defenceLevel = 70,
-        drainEffect = 24,
-    )
-
     lateinit var overhead: List<Prayer>
     val values = values()
     val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
@@ -150,7 +110,11 @@ object PrayerD {
                 varbit = 4111,
                 drainEffect = 2,
             ),
-            PROTECT_ITEM,
+            Prayer(
+                item = 20811,
+                varbit = 4112,
+                drainEffect = 2,
+            ),
             Prayer(
                 item = 20823,
                 varbit = 4124,
@@ -216,11 +180,35 @@ object PrayerD {
                 varbit = 4121,
                 drainEffect = 18,
             ),
-            PRESERVE,
-            CHIVALRY,
-            PIETY,
-            RIGOUR,
-            AUGURY
+            Prayer(
+                item = 20831,
+                varbit = 5466,
+                drainEffect = 3,
+            ),
+            Prayer(
+                item = 20828,
+                varbit = 4128,
+                defenceLevel = 65,
+                drainEffect = 24,
+            ),
+            Prayer(
+                item = 20829,
+                varbit = 4129,
+                defenceLevel = 70,
+                drainEffect = 24,
+            ),
+            Prayer(
+                item = 20827,
+                varbit = 5464,
+                defenceLevel = 70,
+                drainEffect = 24,
+            ),
+            Prayer(
+                item = 20830,
+                varbit = 5465,
+                defenceLevel = 70,
+                drainEffect = 24,
+            )
         )
     }
 

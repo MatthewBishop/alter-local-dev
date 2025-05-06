@@ -104,7 +104,7 @@ object Prayers {
 
             setOverhead(p)
 
-            if (prayer == PrayerD.PROTECT_ITEM) {
+            if (prayer.varbit == 4112) {
                 p.attr[PROTECT_ITEM_ATTR] = true
             }
         }
@@ -119,7 +119,7 @@ object Prayers {
             p.playSound(DEACTIVATE_PRAYER_SOUND)
             setOverhead(p)
 
-            if (prayer == PrayerD.PROTECT_ITEM) {
+            if (prayer.varbit == 4112) {
                 p.attr[PROTECT_ITEM_ATTR] = false
             }
         }
@@ -253,31 +253,31 @@ object Prayers {
         }
 
         // TODO(Tom): get correct messages for these unlockable
-        if (prayer == PrayerD.PRESERVE && p.getVarbit(PRESERVE_UNLOCK_VARBIT) == 0) {
+        if (prayer.varbit == 5466 && p.getVarbit(PRESERVE_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p, "You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == PrayerD.CHIVALRY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
+        if (prayer.varbit == 4128 && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == PrayerD.PIETY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
+        if (prayer.varbit == 4129 && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == PrayerD.RIGOUR && p.getVarbit(RIGOUR_UNLOCK_VARBIT) == 0) {
+        if (prayer.varbit == 5464 && p.getVarbit(RIGOUR_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == PrayerD.AUGURY && p.getVarbit(AUGURY_UNLOCK_VARBIT) == 0) {
+        if (prayer.varbit == 5465 && p.getVarbit(AUGURY_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
