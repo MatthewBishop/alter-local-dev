@@ -17,16 +17,23 @@ object PrayerNew {
         //alter had them using 3825 rather than 2685, 2670, 2679. 3825 is the piety sound.
         //1752 is the name
         //1751 is the component. The child is always equal to the component id from the combined id in the cache
+        val bits = CacheManager.getVarbits().filter { it.value.varp == 83 }.values.toList()
+        bits.forEach {
+            println(it)
+        }
 
         for (prayer in Prayer.values) {
             println(prayer)
             val item = CacheManager.getItem(prayer.item)
             val params = item.params!!
             println(params)
-            val name: String = (params.get(1752).toString())
-            println(name)
-            println(prayer.named)
-            if(name != prayer.named)
+            val prayerId: Int = params.get(630) as Int
+            println(prayerId)
+
+            val bit = CacheManager.getVarbit(prayer.varbit)
+            println(bit)
+            println()
+            if(prayerId != bit.startBit)
                 println("MISS")
             else
                 println("HIT")
