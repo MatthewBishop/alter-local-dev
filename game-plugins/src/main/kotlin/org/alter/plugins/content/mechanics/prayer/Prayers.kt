@@ -13,10 +13,6 @@ import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.QueueTask
 import org.alter.game.model.timer.TimerKey
 import org.alter.game.plugin.Plugin
-import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.level
-import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.named
-import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.quickPrayerSlot
-import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.sound
 
 object Prayers {
     private val PRAYER_DRAIN_COUNTER = AttributeKey<Int>()
@@ -239,6 +235,11 @@ object Prayers {
         prayer: Prayer,
     ): Boolean = p.getVarbit(prayer.varbit) != 0
 
+    fun isActive(
+        p: Player,
+        varbit: Int,
+    ): Boolean = p.getVarbit(varbit) != 0
+
     private suspend fun checkRequirements(
         p: Player,
         it: QueueTask,
@@ -288,12 +289,12 @@ object Prayers {
     private fun setOverhead(p: Player) {
         val icon =
             when {
-                isActive(p, Prayer.PROTECT_FROM_MELEE) -> PrayerIcon.PROTECT_FROM_MELEE
-                isActive(p, Prayer.PROTECT_FROM_MISSILES) -> PrayerIcon.PROTECT_FROM_MISSILES
-                isActive(p, Prayer.PROTECT_FROM_MAGIC) -> PrayerIcon.PROTECT_FROM_MAGIC
-                isActive(p, Prayer.RETRIBUTION) -> PrayerIcon.RETRIBUTION
-                isActive(p, Prayer.SMITE) -> PrayerIcon.SMITE
-                isActive(p, Prayer.REDEMPTION) -> PrayerIcon.REDEMPTION
+                isActive(p, 4118) -> PrayerIcon.PROTECT_FROM_MELEE
+                isActive(p, 4117) -> PrayerIcon.PROTECT_FROM_MISSILES
+                isActive(p, 4116) -> PrayerIcon.PROTECT_FROM_MAGIC
+                isActive(p, 4119) -> PrayerIcon.RETRIBUTION
+                isActive(p, 4121) -> PrayerIcon.SMITE
+                isActive(p, 4120) -> PrayerIcon.REDEMPTION
                 else -> PrayerIcon.NONE
             }
 
