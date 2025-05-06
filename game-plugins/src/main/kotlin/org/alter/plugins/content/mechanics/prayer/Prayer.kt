@@ -192,23 +192,22 @@ enum class Prayer(
     ),
     ;
 
-    val named: String
-    val child: Int
-    val quickPrayerSlot: Int
-    val level: Int
-    val sound: Int
-
-    init {
-        val item = CacheManager.getItem(item)
-        val params = item.params!!
-        this.named = params.get(1752).toString()
-        this.child = (params.get(1751) as Int) and 0xFFFF
-        this.quickPrayerSlot = params.get(630) as Int
-        this.level = params.get(1753) as Int
-        this.sound = params.get(1755) as Int
-    }
-
     companion object {
+        val Prayer.named: String
+            get() = PrayerDefinitions[this].name
+
+        val Prayer.child: Int
+            get() = PrayerDefinitions[this].child
+
+        val Prayer.quickPrayerSlot: Int
+            get() = PrayerDefinitions[this].quickPrayerSlot
+
+        val Prayer.level: Int
+            get() = PrayerDefinitions[this].level
+
+        val Prayer.sound: Int
+            get() = PrayerDefinitions[this].sound
+
         lateinit var overhead: List<Prayer>
         val values = enumValues<Prayer>()
         val collisions = Int2ObjectOpenHashMap<List<Prayer>>()

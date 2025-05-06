@@ -13,6 +13,10 @@ import org.alter.game.model.entity.Player
 import org.alter.game.model.queue.QueueTask
 import org.alter.game.model.timer.TimerKey
 import org.alter.game.plugin.Plugin
+import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.level
+import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.named
+import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.quickPrayerSlot
+import org.alter.plugins.content.mechanics.prayer.Prayer.Companion.sound
 
 object Prayers {
     private val PRAYER_DRAIN_COUNTER = AttributeKey<Int>()
