@@ -257,6 +257,22 @@ enum class Prayer(
     val sound: Int
 
     init {
+        /*
+enum_3341-deadeye
+enum_3342-mystic vigour
+enum_3343-deadeye+mystic vigour
+enum_4956-only old prayers
+         */
+        val varbitData = CacheManager.getVarbit(varbit)
+        val prayerData = CacheManager.getEnum(4956)
+        val itemId: Int = (prayerData.values.filter { it.key == varbitData.startBit }.values.toList().firstOrNull()?:-1) as Int
+        //this hits.
+        println(itemId)
+        println(item)
+        if(itemId != item)
+            println("MISS")
+        else
+            println("HIT")
         val item = CacheManager.getItem(item)
         val params = item.params!!
         this.named = params.get(1752).toString()
@@ -264,6 +280,11 @@ enum class Prayer(
         this.quickPrayerSlot = params.get(630) as Int
         this.level = params.get(1753) as Int
         this.sound = params.get(1755) as Int
+
+//        val overheadEnum = CacheManager.getEnum(869)
+//        val isOverhead = overheadEnum.values.filter { it.key == quickPrayerSlot }.values.toList().firstOrNull() == 1
+//        println(isOverhead)
+//        println(group)
     }
 
     companion object {
