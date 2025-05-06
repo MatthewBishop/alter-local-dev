@@ -3,19 +3,7 @@ package org.alter.plugins.content.mechanics.prayer
 /**
  * @author Tom <rspsmods@gmail.com>
  */
-enum class Prayer(
-    val item: Int,
-    val named: String,
-    val child: Int,
-    val quickPrayerSlot: Int,
-    val varbit: Int,
-    val level: Int,
-    val defenceLevel: Int = 1,
-    val sound: Int,
-    val drainEffect: Int,
-    val group: PrayerGroup?,
-    vararg val overlap: PrayerGroup,
-) {
+enum class Prayer {
     THICK_SKIN(
         item = 20803,
         named = "Thick Skin",
@@ -398,7 +386,49 @@ enum class Prayer(
     ),
     ;
 
+    val item: Int
+    val named: String
+    val child: Int
+    val quickPrayerSlot: Int
+    val varbit: Int
+    val level: Int
+    val defenceLevel: Int
+    val sound: Int
+    val drainEffect: Int
+    val group: PrayerGroup?
+    val overlap: Array<out PrayerGroup>
+
+    constructor(
+        item: Int,
+        named: String,
+        child: Int,
+        quickPrayerSlot: Int,
+        varbit: Int,
+        level: Int,
+        defenceLevel: Int = 1,
+        sound: Int,
+        drainEffect: Int,
+        group: PrayerGroup?,
+        vararg overlap: PrayerGroup
+    ) {
+        this.item = item
+        this.named = named
+        this.child = child
+        this.quickPrayerSlot = quickPrayerSlot
+        this.varbit = varbit
+        this.level = level
+        this.defenceLevel = defenceLevel
+        this.sound = sound
+        this.drainEffect = drainEffect
+        this.group = group
+        this.overlap = overlap
+    }
+
     companion object {
         val values = enumValues<Prayer>()
+    }
+
+    override fun toString(): String {
+        return "Prayer(item=$item, named='$named', child=$child, quickPrayerSlot=$quickPrayerSlot, varbit=$varbit, level=$level, defenceLevel=$defenceLevel, sound=$sound, drainEffect=$drainEffect, group=$group, overlap=${overlap.contentToString()})"
     }
 }
