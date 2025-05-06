@@ -3,6 +3,7 @@ package dev.openrune.cache
 import dev.openrune.cache.filestore.Cache
 import dev.openrune.cache.filestore.definition.data.*
 import dev.openrune.cache.filestore.definition.decoder.*
+import dev.openrune.server.prayer.PrayerDefinitions
 import java.nio.file.Path
 
 object CacheManager {
@@ -43,6 +44,8 @@ object CacheManager {
         structs.putAll(StructDecoder().load(cache))
         dbtables.putAll(DBTableDecoder().load(cache))
         dbrows.putAll(DBRowDecoder().load(cache))
+
+        PrayerDefinitions.load()
     }
 
     private inline fun <T> getOrDefault(map: Map<Int, T>, id: Int, default: T, typeName: String): T {
