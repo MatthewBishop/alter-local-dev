@@ -14,7 +14,6 @@ class PrayersPlugin(
 ) : KotlinPlugin(r, world, server) {
         
     init {
-        PrayerDefinitions.load()
         onPlayerDeath {
             Prayers.deactivateAll(player)
         }

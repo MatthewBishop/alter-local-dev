@@ -5,22 +5,21 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 
 object PrayerDefinitions {
 
-    lateinit var prayerListNew: List<Prayer>
+    lateinit var values: List<Prayer>
+    fun get(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
+
+    fun isOverhead(prayer: Prayer): Boolean = overhead.contains(prayer)
 
     fun load() {
         PrayerPacker.pack()
         val enum = CacheManager.getEnum(4956)
-        val values = enum.values as Int2ObjectOpenHashMap<Int>
-        val prayers = mutableMapOf<Int, Prayer>()
+        val enumValues = enum.values as Int2ObjectOpenHashMap<Int>
         val prayerList = mutableListOf<Prayer>()
-        for (entry in values.entries) {
-            val pd = prayerDef(entry.value)
-            prayers.put(entry.key, pd)
-            prayerList.add(pd)
+        for (entry in enumValues.entries) {
+            prayerList.add(prayerDef(entry.value))
         }
-        prayerListNew = prayerList
-        println(prayers)
-        println(prayers.size)
+        values = prayerList
+        collisions.putAll(loadMappedCollisions(values))
     }
 
     private fun prayerDef(item: Int): Prayer {
@@ -38,15 +37,8 @@ object PrayerDefinitions {
         )
     }
 
-    lateinit var overhead: List<Prayer>
-    val values = prayerListNew
-    val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
-
-    operator fun get(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
-
-    init {
-        collisions.putAll(loadMappedCollisions(values))
-    }
+    private lateinit var overhead: List<Prayer>
+    private val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
 
     private fun loadMappedCollisions(prayers: Iterable<Prayer>): Map<Int, List<Prayer>> {
         val attack = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(866).values.keys }
