@@ -192,7 +192,6 @@ enum class Prayer(
     ),
     ;
 
-    val isOverhead: Boolean
     val named: String
     val child: Int
     val quickPrayerSlot: Int
@@ -200,22 +199,6 @@ enum class Prayer(
     val sound: Int
 
     init {
-        /*
-enum_3341-deadeye
-enum_3342-mystic vigour
-enum_3343-deadeye+mystic vigour
-enum_4956-only old prayers
-         */
-//        val varbitData = CacheManager.getVarbit(varbit)
-//        val prayerData = CacheManager.getEnum(4956)
-//        val itemId: Int = (prayerData.values.filter { it.key == varbitData.startBit }.values.toList().firstOrNull()?:-1) as Int
-        //this hits.
-//        println(itemId)
-//        println(item)
-//        if(itemId != item)
-//            println("MISS")
-//        else
-//            println("HIT")
         val item = CacheManager.getItem(item)
         val params = item.params!!
         this.named = params.get(1752).toString()
@@ -223,28 +206,10 @@ enum_4956-only old prayers
         this.quickPrayerSlot = params.get(630) as Int
         this.level = params.get(1753) as Int
         this.sound = params.get(1755) as Int
-
-        val attackEnum = CacheManager.getEnum(866)
-        val isAttack = quickPrayerSlot in attackEnum.values
-        val strengthEnum = CacheManager.getEnum(867)
-        val isStrength = quickPrayerSlot in strengthEnum.values
-        val defenceEnum = CacheManager.getEnum(868)
-        val isDefense = quickPrayerSlot in defenceEnum.values
-        val overheadEnum = CacheManager.getEnum(869)
-        val isOverhead = quickPrayerSlot in overheadEnum.values
-        this.isOverhead = isOverhead
-        println(named)
-        println("""
-    |Prayers status:
-    |  Attack:   $isAttack
-    |  Strength: $isStrength
-    |  Defense:  $isDefense
-    |  Overhead: $isOverhead
-""".trimMargin())
-        println("--------")
     }
 
     companion object {
+        lateinit var overhead: List<Prayer>
         val values = enumValues<Prayer>()
         val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
 
@@ -258,7 +223,7 @@ enum_4956-only old prayers
             val attack = load(prayers, CacheManager.getEnum(866))
             val strength = load(prayers, CacheManager.getEnum(867))
             val defence = load(prayers, CacheManager.getEnum(868))
-            val overhead = load(prayers, CacheManager.getEnum(869))
+            overhead = load(prayers, CacheManager.getEnum(869))
 
             val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
             for (prayer in prayers) {
@@ -276,7 +241,7 @@ enum_4956-only old prayers
                     collision += overhead
                 }
                 if (collision.isNotEmpty()) {
-                    collisions[prayer.quickPrayerSlot] = collision.distinct() //toMutableSet().toList()
+                    collisions[prayer.quickPrayerSlot] = collision.distinct()
                 }
             }
             return collisions

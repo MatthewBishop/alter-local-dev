@@ -61,7 +61,7 @@ object Prayers {
             return
         } else if (!checkRequirements(p, it, prayer)) {
             return
-        } else if (prayer.isOverhead && p.timers.has(DISABLE_OVERHEADS)) {
+        } else if (Prayer.overhead.contains(prayer) && p.timers.has(DISABLE_OVERHEADS)) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             p.message("You cannot use overhead prayers right now.")
             return
