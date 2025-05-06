@@ -61,7 +61,7 @@ object Prayers {
             return
         } else if (!checkRequirements(p, it, prayer)) {
             return
-        } else if (Prayer.overhead.contains(prayer) && p.timers.has(DISABLE_OVERHEADS)) {
+        } else if (PrayerD.overhead.contains(prayer) && p.timers.has(DISABLE_OVERHEADS)) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             p.message("You cannot use overhead prayers right now.")
             return
@@ -88,8 +88,8 @@ object Prayers {
     ) {
         if (!isActive(p, prayer)) {
             val others =
-                Prayer.values.filter { other ->
-                    prayer != other && Prayer.get(prayer).contains(other)
+                PrayerD.values.filter { other ->
+                    prayer != other && PrayerD.get(prayer).contains(other)
                 }
             others.forEach { other ->
                 if (p.getVarbit(other.varbit) != 0) {
@@ -104,7 +104,7 @@ object Prayers {
 
             setOverhead(p)
 
-            if (prayer == Prayer.PROTECT_ITEM) {
+            if (prayer == PrayerD.PROTECT_ITEM) {
                 p.attr[PROTECT_ITEM_ATTR] = true
             }
         }
@@ -119,7 +119,7 @@ object Prayers {
             p.playSound(DEACTIVATE_PRAYER_SOUND)
             setOverhead(p)
 
-            if (prayer == Prayer.PROTECT_ITEM) {
+            if (prayer == PrayerD.PROTECT_ITEM) {
                 p.attr[PROTECT_ITEM_ATTR] = false
             }
         }
@@ -168,8 +168,8 @@ object Prayers {
             if (!enabled) {
                 if (checkRequirements(player,this, prayer)) {
                     val others =
-                        Prayer.values.filter { other ->
-                            prayer != other && Prayer.get(prayer).contains(other)
+                        PrayerD.values.filter { other ->
+                            prayer != other && PrayerD.get(prayer).contains(other)
                         }
                     others.forEach { other ->
                         val otherEnabled = (player.getVarp(SELECTED_QUICK_PRAYERS_VARP) and (1 shl other.quickPrayerSlot)) != 0
@@ -253,31 +253,31 @@ object Prayers {
         }
 
         // TODO(Tom): get correct messages for these unlockable
-        if (prayer == Prayer.PRESERVE && p.getVarbit(PRESERVE_UNLOCK_VARBIT) == 0) {
+        if (prayer == PrayerD.PRESERVE && p.getVarbit(PRESERVE_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p, "You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.CHIVALRY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
+        if (prayer == PrayerD.CHIVALRY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.PIETY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
+        if (prayer == PrayerD.PIETY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.RIGOUR && p.getVarbit(RIGOUR_UNLOCK_VARBIT) == 0) {
+        if (prayer == PrayerD.RIGOUR && p.getVarbit(RIGOUR_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.AUGURY && p.getVarbit(AUGURY_UNLOCK_VARBIT) == 0) {
+        if (prayer == PrayerD.AUGURY && p.getVarbit(AUGURY_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
@@ -304,5 +304,5 @@ object Prayers {
         }
     }
 
-    private fun calculateDrainRate(p: Player): Int = Prayer.values.filter { isActive(p, it) }.sumOf { it.drainEffect }
+    private fun calculateDrainRate(p: Player): Int = PrayerD.values.filter { isActive(p, it) }.sumOf { it.drainEffect }
 }
