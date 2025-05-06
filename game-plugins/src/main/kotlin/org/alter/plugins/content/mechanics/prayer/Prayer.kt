@@ -213,6 +213,10 @@ object PrayerD {
 }
 
 data class PrayerDef(
+    val item: Int,
+    val varbit: Int,
+    val defenceLevel: Int = 1,
+    val drainEffect: Int,
     val name: String,
     val child: Int,
     val quickPrayerSlot: Int,
