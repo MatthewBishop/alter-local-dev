@@ -10,7 +10,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 object PrayerD {
 
     lateinit var overhead: List<Prayer>
-    val values = arrayOf(
+    val values = listOf(
         Prayer(
             item = 20803,
             varbit = 4104,
@@ -166,7 +166,7 @@ object PrayerD {
     operator fun get(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
 
     init {
-        collisions.putAll(loadMappedCollisions(values.toList()))
+        collisions.putAll(loadMappedCollisions(values))
     }
 
     private fun loadMappedCollisions(prayers: Iterable<Prayer>): Map<Int, List<Prayer>> {
@@ -197,16 +197,8 @@ object PrayerD {
         return collisions
     }
 
-    private fun load(prayers: Iterable<Prayer>, enumType: EnumType): List<Prayer> {
-        val enum: Int2ObjectOpenHashMap<Any> = enumType.values
-        val ids = hashSetOf<Int>()
-        for ((id, flag) in enum) {
-//                if (flag) { //TODO ADVO: Not needed since all values are true.
-            ids += id
-//                }
-        }
-        return prayers.filter { it.quickPrayerSlot in ids }
-    }
+    private fun load(prayers: Iterable<Prayer>, enumType: EnumType): List<Prayer> =
+        prayers.filter { it.quickPrayerSlot in enumType.values.keys }
 
 }
 
