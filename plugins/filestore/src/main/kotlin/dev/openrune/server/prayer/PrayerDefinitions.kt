@@ -5,8 +5,25 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 
 object PrayerDefinitions {
 
-    lateinit var values: List<Prayer>
-    fun getCollisions(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
+    fun getQuickPrayer(slot: Int) = values.firstOrNull { prayer -> prayer.quickPrayerSlot == slot }
+
+    fun getPrayerTab(component: Int) = values.firstOrNull { prayer -> prayer.child == component }
+
+    fun forEach(action: (Prayer) -> Unit) {
+        for (element in values) action(element)
+    }
+
+    fun drainRate(predicate: (Prayer) -> Boolean): Int {
+        return values.filterTo(ArrayList(), predicate).sumOf { it.drainEffect }
+    }
+
+    fun getCollisions(prayer: Prayer): List<Prayer> {
+        val others =
+            filter { other ->
+                prayer != other && collisions(prayer).contains(other)
+            }
+        return others
+    }
 
     fun isOverhead(prayer: Prayer): Boolean = overhead.contains(prayer)
 
@@ -19,7 +36,7 @@ object PrayerDefinitions {
             prayerList.add(prayerDef(entry.value))
         }
         values = prayerList
-        collisions.putAll(loadMappedCollisions(values))
+        collisions.putAll(loadMappedCollisions())
     }
 
     private fun prayerDef(item: Int): Prayer {
@@ -37,17 +54,20 @@ object PrayerDefinitions {
         )
     }
 
+    private lateinit var values: List<Prayer>
     private lateinit var overhead: List<Prayer>
     private val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
 
-    private fun loadMappedCollisions(prayers: Iterable<Prayer>): Map<Int, List<Prayer>> {
-        val attack = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(866).values.keys }
-        val strength = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(867).values.keys }
-        val defence = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(868).values.keys }
-        overhead = prayers.filter { it.quickPrayerSlot in CacheManager.getEnum(869).values.keys }
+    private fun collisions(prayer: Prayer): List<Prayer> = collisions[prayer.quickPrayerSlot] ?: emptyList()
+
+    private fun loadMappedCollisions(): Map<Int, List<Prayer>> {
+        val attack = filter { it.quickPrayerSlot in CacheManager.getEnum(866).values.keys }
+        val strength = filter { it.quickPrayerSlot in CacheManager.getEnum(867).values.keys }
+        val defence = filter { it.quickPrayerSlot in CacheManager.getEnum(868).values.keys }
+        overhead = filter { it.quickPrayerSlot in CacheManager.getEnum(869).values.keys }
 
         val collisions = Int2ObjectOpenHashMap<List<Prayer>>()
-        for (prayer in prayers) {
+        for (prayer in values) {
             val collision = mutableListOf<Prayer>()
             if (prayer in attack) {
                 collision += attack
@@ -66,5 +86,9 @@ object PrayerDefinitions {
             }
         }
         return collisions
+    }
+
+    private inline fun filter(predicate: (Prayer) -> Boolean): List<Prayer> {
+        return values.filterTo(ArrayList(), predicate)
     }
 }

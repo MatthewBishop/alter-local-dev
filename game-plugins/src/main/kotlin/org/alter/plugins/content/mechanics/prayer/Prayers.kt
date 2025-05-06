@@ -89,10 +89,7 @@ object Prayers {
         prayer: Prayer,
     ) {
         if (!isActive(p, prayer)) {
-            val others =
-                PrayerDefinitions.values.filter { other ->
-                    prayer != other && PrayerDefinitions.getCollisions(prayer).contains(other)
-                }
+            val others = PrayerDefinitions.getCollisions(prayer)
             others.forEach { other ->
                 if (p.getVarbit(other.varbit) != 0) {
                     p.setVarbit(other.varbit, 0)
@@ -169,10 +166,7 @@ object Prayers {
         it.player.queue {
             if (!enabled) {
                 if (checkRequirements(player,this, prayer)) {
-                    val others =
-                        PrayerDefinitions.values.filter { other ->
-                            prayer != other && PrayerDefinitions.getCollisions(prayer).contains(other)
-                        }
+                    val others = PrayerDefinitions.getCollisions(prayer)
                     others.forEach { other ->
                         val otherEnabled = (player.getVarp(SELECTED_QUICK_PRAYERS_VARP) and (1 shl other.quickPrayerSlot)) != 0
                         if (otherEnabled) {
@@ -306,5 +300,5 @@ object Prayers {
         }
     }
 
-    private fun calculateDrainRate(p: Player): Int = PrayerDefinitions.values.filter { isActive(p, it) }.sumOf { it.drainEffect }
+    private fun calculateDrainRate(p: Player): Int = PrayerDefinitions.drainRate { isActive(p, it) }
 }

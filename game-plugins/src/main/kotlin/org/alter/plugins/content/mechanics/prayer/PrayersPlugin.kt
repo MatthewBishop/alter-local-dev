@@ -28,7 +28,7 @@ class PrayersPlugin(
         /**
          * Activate prayers.
          */
-        PrayerDefinitions.values.forEach { prayer ->
+        PrayerDefinitions.forEach { prayer ->
             onButton(interfaceId = 541, component = prayer.child) {
                 player.queue {
                     Prayers.toggle(player, this, prayer)
@@ -61,7 +61,7 @@ class PrayersPlugin(
          */
         onButton(interfaceId = 77, component = 4) {
             val slot = player.getInteractingSlot()
-            val prayer = PrayerDefinitions.values.firstOrNull { prayer -> prayer.quickPrayerSlot == slot } ?: return@onButton
+            val prayer = PrayerDefinitions.getQuickPrayer(slot) ?: return@onButton
             Prayers.selectQuickPrayer(this, prayer)
         }
 
@@ -72,4 +72,5 @@ class PrayersPlugin(
             player.openInterface(InterfaceDestination.PRAYER)
         }
     }
+
 }
