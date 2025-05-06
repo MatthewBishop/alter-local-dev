@@ -3,9 +3,6 @@ package org.alter.plugins.content.mechanics.prayer
 import dev.openrune.cache.CacheManager
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 
-/**
- * @author Tom <rspsmods@gmail.com>
- */
 object PrayerD {
 
     lateinit var overhead: List<Prayer>
@@ -58,4 +55,3 @@ data class Prayer(
     val level: Int,
     val sound: Int
 )
-
