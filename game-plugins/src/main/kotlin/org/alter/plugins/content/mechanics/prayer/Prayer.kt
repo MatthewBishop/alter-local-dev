@@ -4,6 +4,7 @@ package org.alter.plugins.content.mechanics.prayer
  * @author Tom <rspsmods@gmail.com>
  */
 enum class Prayer(
+    val item: Int,
     val named: String,
     val child: Int,
     val quickPrayerSlot: Int,
@@ -16,6 +17,7 @@ enum class Prayer(
     vararg val overlap: PrayerGroup,
 ) {
     THICK_SKIN(
+        item = 20803,
         named = "Thick Skin",
         child = 9,
         quickPrayerSlot = 0,
@@ -28,6 +30,7 @@ enum class Prayer(
     ),
 
     BURST_OF_STRENGTH(
+        item = 20804,
         named = "Burst of Strength",
         child = 10,
         quickPrayerSlot = 1,
@@ -40,6 +43,7 @@ enum class Prayer(
     ),
 
     CLARITY_OF_THOUGHT(
+        item = 20805,
         named = "Clarity of Thought",
         child = 11,
         quickPrayerSlot = 2,
@@ -52,6 +56,7 @@ enum class Prayer(
     ),
 
     SHARP_EYE(
+        item = 20821,
         named = "Sharp Eye",
         child = 27,
         quickPrayerSlot = 18,
@@ -64,6 +69,7 @@ enum class Prayer(
     ),
 
     MYSTIC_WILL(
+        item = 20822,
         named = "Mystic Will",
         child = 30,
         quickPrayerSlot = 19,
@@ -76,6 +82,7 @@ enum class Prayer(
     ),
 
     ROCK_SKIN(
+        item = 20806,
         named = "Rock Skin",
         child = 12,
         quickPrayerSlot = 3,
@@ -88,6 +95,7 @@ enum class Prayer(
     ),
 
     SUPERHUMAN_STRENGTH(
+        item = 20807,
         named = "Superhuman Strength",
         child = 13,
         quickPrayerSlot = 4,
@@ -100,6 +108,7 @@ enum class Prayer(
     ),
 
     IMPROVED_REFLEXES(
+        item = 20808,
         named = "Improved Reflexes",
         child = 14,
         quickPrayerSlot = 5,
@@ -112,6 +121,7 @@ enum class Prayer(
     ),
 
     RAPID_RESTORE(
+        item = 20809,
         named = "Rapid Restore",
         child = 15,
         quickPrayerSlot = 6,
@@ -124,6 +134,7 @@ enum class Prayer(
     ),
 
     RAPID_HEAL(
+        item = 20810,
         named = "Rapid Heal",
         child = 16,
         quickPrayerSlot = 7,
@@ -136,6 +147,7 @@ enum class Prayer(
     ),
 
     PROTECT_ITEM(
+        item = 20811,
         named = "Protect Item",
         child = 17,
         quickPrayerSlot = 8,
@@ -148,6 +160,7 @@ enum class Prayer(
     ),
 
     HAWK_EYE(
+        item = 20823,
         named = "Hawk Eye",
         child = 28,
         quickPrayerSlot = 20,
@@ -160,6 +173,7 @@ enum class Prayer(
     ),
 
     MYSTIC_LORE(
+        item = 20824,
         named = "Mystic Lore",
         child = 31,
         quickPrayerSlot = 21,
@@ -172,6 +186,7 @@ enum class Prayer(
     ),
 
     STEEL_SKIN(
+        item = 20812,
         named = "Steel Skin",
         child = 18,
         quickPrayerSlot = 9,
@@ -184,6 +199,7 @@ enum class Prayer(
     ),
 
     ULTIMATE_STRENGTH(
+        item = 20813,
         named = "Ultimate Strength",
         child = 19,
         quickPrayerSlot = 10,
@@ -196,6 +212,7 @@ enum class Prayer(
     ),
 
     INCREDIBLE_REFLEXES(
+        item = 20814,
         named = "Incredible Reflexes",
         child = 20,
         quickPrayerSlot = 11,
@@ -208,6 +225,7 @@ enum class Prayer(
     ),
 
     PROTECT_FROM_MAGIC(
+        item = 20815,
         named = "Protect from Magic",
         child = 21,
         quickPrayerSlot = 12,
@@ -220,6 +238,7 @@ enum class Prayer(
     ),
 
     PROTECT_FROM_MISSILES(
+        item = 20816,
         named = "Protect from Missiles",
         child = 22,
         quickPrayerSlot = 13,
@@ -232,6 +251,7 @@ enum class Prayer(
     ),
 
     PROTECT_FROM_MELEE(
+        item = 20817,
         named = "Protect from Melee",
         child = 23,
         quickPrayerSlot = 14,
@@ -244,6 +264,7 @@ enum class Prayer(
     ),
 
     EAGLE_EYE(
+        item = 20825,
         named = "Eagle Eye",
         child = 29,
         quickPrayerSlot = 22,
@@ -256,6 +277,7 @@ enum class Prayer(
     ),
 
     MYSTIC_MIGHT(
+        item = 20826,
         named = "Mystic Might",
         child = 32,
         quickPrayerSlot = 23,
@@ -268,6 +290,7 @@ enum class Prayer(
     ),
 
     RETRIBUTION(
+        item = 20818,
         named = "Retribution",
         child = 24,
         quickPrayerSlot = 15,
@@ -280,6 +303,7 @@ enum class Prayer(
     ),
 
     REDEMPTION(
+        item = 20819,
         named = "Redemption",
         child = 25,
         quickPrayerSlot = 16,
@@ -292,6 +316,7 @@ enum class Prayer(
     ),
 
     SMITE(
+        item = 20820,
         named = "Smite",
         child = 26,
         quickPrayerSlot = 26,
@@ -304,6 +329,7 @@ enum class Prayer(
     ),
 
     PRESERVE(
+        item = 20831,
         named = "Preserve",
         child = 37,
         quickPrayerSlot = 28,
@@ -316,6 +342,7 @@ enum class Prayer(
     ),
 
     CHIVALRY(
+        item = 20828,
         named = "Chivalry",
         child = 34,
         quickPrayerSlot = 25,
@@ -329,6 +356,7 @@ enum class Prayer(
     ),
 
     PIETY(
+        item = 20829,
         named = "Piety",
         child = 35,
         quickPrayerSlot = 26,
@@ -342,6 +370,7 @@ enum class Prayer(
     ),
 
     RIGOUR(
+        item = 20827,
         named = "Rigour",
         child = 33,
         quickPrayerSlot = 24,
@@ -355,6 +384,7 @@ enum class Prayer(
     ),
 
     AUGURY(
+        item = 20830,
         named = "Augury",
         child = 36,
         quickPrayerSlot = 27,
