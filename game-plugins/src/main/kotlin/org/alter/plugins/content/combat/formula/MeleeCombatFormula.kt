@@ -1,5 +1,6 @@
 package org.alter.plugins.content.combat.formula
 
+import dev.openrune.server.prayer.Prayer
 import org.alter.game.model.combat.AttackStyle
 import org.alter.game.model.combat.CombatStyle
 import org.alter.game.model.entity.Npc
@@ -9,7 +10,6 @@ import org.alter.api.*
 import org.alter.api.ext.*
 import org.alter.plugins.content.combat.Combat
 import org.alter.plugins.content.combat.CombatConfigs
-import org.alter.plugins.content.mechanics.prayer.Prayer
 import org.alter.plugins.content.mechanics.prayer.Prayers
 
 /**

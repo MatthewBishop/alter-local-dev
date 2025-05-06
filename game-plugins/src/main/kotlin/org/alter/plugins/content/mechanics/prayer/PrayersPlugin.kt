@@ -5,6 +5,7 @@ import org.alter.api.ext.*
 import org.alter.game.*
 import org.alter.game.model.*
 import org.alter.game.plugin.*
+import dev.openrune.server.prayer.PrayerDefinitions
 
 class PrayersPlugin(
     r: PluginRepository,
@@ -13,6 +14,8 @@ class PrayersPlugin(
 ) : KotlinPlugin(r, world, server) {
         
     init {
+        PrayerDefinitions.load()
+
         onPlayerDeath {
             Prayers.deactivateAll(player)
         }
@@ -27,7 +30,7 @@ class PrayersPlugin(
         /**
          * Activate prayers.
          */
-        Prayer.values.forEach { prayer ->
+        PrayerDefinitions.forEach { prayer ->
             onButton(interfaceId = 541, component = prayer.child) {
                 player.queue {
                     Prayers.toggle(player, this, prayer)
@@ -60,7 +63,7 @@ class PrayersPlugin(
          */
         onButton(interfaceId = 77, component = 4) {
             val slot = player.getInteractingSlot()
-            val prayer = Prayer.values.firstOrNull { prayer -> prayer.quickPrayerSlot == slot } ?: return@onButton
+            val prayer = PrayerDefinitions.getQuickPrayer(slot) ?: return@onButton
             Prayers.selectQuickPrayer(this, prayer)
         }
 

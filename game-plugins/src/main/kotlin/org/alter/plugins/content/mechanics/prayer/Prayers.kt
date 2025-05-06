@@ -1,5 +1,7 @@
 package org.alter.plugins.content.mechanics.prayer
 
+import dev.openrune.server.prayer.Prayer
+import dev.openrune.server.prayer.PrayerDefinitions
 import org.alter.api.GameframeTab
 import org.alter.api.InterfaceDestination
 import org.alter.api.PrayerIcon
@@ -61,7 +63,7 @@ object Prayers {
             return
         } else if (!checkRequirements(p, it, prayer)) {
             return
-        } else if (prayer.group == PrayerGroup.OVERHEAD && p.timers.has(DISABLE_OVERHEADS)) {
+        } else if (PrayerDefinitions.isOverhead(prayer) && p.timers.has(DISABLE_OVERHEADS)) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             p.message("You cannot use overhead prayers right now.")
             return
@@ -86,12 +88,8 @@ object Prayers {
         p: Player,
         prayer: Prayer,
     ) {
-        if (!isActive(p, prayer)) {
-            val others =
-                Prayer.values.filter { other ->
-                    prayer != other && other.group != null &&
-                        (prayer.group == other.group || prayer.overlap.contains(other.group))
-                }
+        if (!isActive(p, prayer.varbit)) {
+            val others = PrayerDefinitions.getCollisions(prayer)
             others.forEach { other ->
                 if (p.getVarbit(other.varbit) != 0) {
                     p.setVarbit(other.varbit, 0)
@@ -105,7 +103,7 @@ object Prayers {
 
             setOverhead(p)
 
-            if (prayer == Prayer.PROTECT_ITEM) {
+            if (prayer.varbit == Prayer.PROTECT_ITEM) {
                 p.attr[PROTECT_ITEM_ATTR] = true
             }
         }
@@ -115,12 +113,12 @@ object Prayers {
         p: Player,
         prayer: Prayer,
     ) {
-        if (isActive(p, prayer)) {
+        if (isActive(p, prayer.varbit)) {
             p.setVarbit(prayer.varbit, 0)
             p.playSound(DEACTIVATE_PRAYER_SOUND)
             setOverhead(p)
 
-            if (prayer == Prayer.PROTECT_ITEM) {
+            if (prayer.varbit == Prayer.PROTECT_ITEM) {
                 p.attr[PROTECT_ITEM_ATTR] = false
             }
         }
@@ -168,11 +166,7 @@ object Prayers {
         it.player.queue {
             if (!enabled) {
                 if (checkRequirements(player,this, prayer)) {
-                    val others =
-                        Prayer.values.filter { other ->
-                            prayer != other && other.group != null &&
-                                (prayer.group == other.group || prayer.overlap.contains(other.group))
-                        }
+                    val others = PrayerDefinitions.getCollisions(prayer)
                     others.forEach { other ->
                         val otherEnabled = (player.getVarp(SELECTED_QUICK_PRAYERS_VARP) and (1 shl other.quickPrayerSlot)) != 0
                         if (otherEnabled) {
@@ -234,8 +228,8 @@ object Prayers {
 
     fun isActive(
         p: Player,
-        prayer: Prayer,
-    ): Boolean = p.getVarbit(prayer.varbit) != 0
+        varbit: Int,
+    ): Boolean = p.getVarbit(varbit) != 0
 
     private suspend fun checkRequirements(
         p: Player,
@@ -250,31 +244,31 @@ object Prayers {
         }
 
         // TODO(Tom): get correct messages for these unlockable
-        if (prayer == Prayer.PRESERVE && p.getVarbit(PRESERVE_UNLOCK_VARBIT) == 0) {
+        if (prayer.varbit == Prayer.PRESERVE && p.getVarbit(PRESERVE_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p, "You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.CHIVALRY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
+        if (prayer.varbit == Prayer.CHIVALRY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.PIETY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
+        if (prayer.varbit == Prayer.PIETY && p.getVarbit(KING_RANSOMS_QUEST_VARBIT) < 8) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.RIGOUR && p.getVarbit(RIGOUR_UNLOCK_VARBIT) == 0) {
+        if (prayer.varbit == Prayer.RIGOUR && p.getVarbit(RIGOUR_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
         }
 
-        if (prayer == Prayer.AUGURY && p.getVarbit(AUGURY_UNLOCK_VARBIT) == 0) {
+        if (prayer.varbit == Prayer.AUGURY && p.getVarbit(AUGURY_UNLOCK_VARBIT) == 0) {
             p.syncVarp(ACTIVE_PRAYERS_VARP)
             it.messageBox(p,"You have not unlocked this prayer.")
             return false
@@ -301,5 +295,5 @@ object Prayers {
         }
     }
 
-    private fun calculateDrainRate(p: Player): Int = Prayer.values.filter { isActive(p, it) }.sumOf { it.drainEffect }
+    private fun calculateDrainRate(p: Player): Int = PrayerDefinitions.drainRate { isActive(p, it.varbit) }
 }
