@@ -9,6 +9,7 @@ plugins {
 dependencies {
     implementation(project(":game-server"))
     implementation(project(":util"))
+    implementation(project(":net"))
 }
 
 tasks.withType<DokkaTask> {
