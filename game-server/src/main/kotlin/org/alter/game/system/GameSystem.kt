@@ -33,12 +33,12 @@ class GameSystem(channel: Channel, val world: World, val client: Client, val ser
                 logger.warn("No decoder found for message $msg.")
                 return
             }
-            val handler = service.messageDecoders.getHandler(msg.opcode)
+            val message = decoder.decode(msg.opcode, service.messageStructures.get(msg.opcode)!!, GamePacketReader(msg))
+            val handler = service.messageHandlers.getHandler(message.javaClass)
             if (handler == null) {
                 logger.warn("No handler found for message $msg")
                 return
             }
-            val message = decoder.decode(msg.opcode, service.messageStructures.get(msg.opcode)!!, GamePacketReader(msg))
             messages.add(MessageHandle(message, handler, msg.opcode, msg.payload.readableBytes()))
 
             /*

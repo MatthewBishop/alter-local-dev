@@ -11,7 +11,6 @@ import org.alter.game.service.GameService
 import org.alter.game.service.rsa.RsaService
 import org.alter.game.service.xtea.XteaKeyService
 import gg.rsmod.util.ServerProperties
-import io.github.oshai.kotlinlogging.KLogger
 import io.netty.bootstrap.ServerBootstrap
 import io.netty.channel.ChannelOption
 import io.netty.channel.nio.NioEventLoopGroup
@@ -19,6 +18,7 @@ import io.netty.channel.socket.nio.NioServerSocketChannel
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import net.runelite.cache.fs.Store
+import org.alter.game.message.register
 import java.net.InetSocketAddress
 import java.nio.file.Files
 import java.nio.file.Path
@@ -158,9 +158,7 @@ class Server {
          */
         world.getService(type = GameService::class.java)?.let { gameService ->
             individualStopwatch.reset().start()
-            gameService.messageStructures.load(packets.toFile())
-            gameService.messageEncoders.init()
-            gameService.messageDecoders.init(gameService.messageStructures)
+            gameService.register(packets)
             logger.info("Loaded message codec and handlers in {}ms.", individualStopwatch.elapsed(TimeUnit.MILLISECONDS))
         }
 

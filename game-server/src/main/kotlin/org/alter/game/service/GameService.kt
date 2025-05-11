@@ -21,6 +21,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.asCoroutineDispatcher
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.alter.game.message.MessageHandlerSet
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
@@ -115,6 +116,8 @@ class GameService : Service {
     internal val messageEncoders = MessageEncoderSet()
 
     internal val messageDecoders = MessageDecoderSet()
+
+    internal val messageHandlers = MessageHandlerSet()
 
     /**
      * This flag indicates that the game cycles should pause.

@@ -20,7 +20,6 @@ class MessageEncoderSet {
      * Links [MessageEncoder] to their respective [Message] class.
      */
     fun init() {
-        put(RebuildLoginEncoder(), RebuildLoginMessage::class.java)
         put(VarpSmallEncoder(), VarpSmallMessage::class.java)
         put(VarpLargeEncoder(), VarpLargeMessage::class.java)
         put(OpenUrlEncoder(), OpenUrlMessage::class.java)
@@ -36,16 +35,12 @@ class MessageEncoderSet {
         put(IfOpenTopEncoder(), IfOpenTopMessage::class.java)
         put(IfMoveSubEncoder(), IfMoveSubMessage::class.java)
         put(RunClientScriptEncoder(), RunClientScriptMessage::class.java)
-        put(RebuildNormalEncoder(), RebuildNormalMessage::class.java)
-        put(RebuildRegionEncoder(), RebuildRegionMessage::class.java)
         put(MessageGameEncoder(), MessageGameMessage::class.java)
         put(SetOpPlayerEncoder(), SetOpPlayerMessage::class.java)
         put(LogoutFullEncoder(), LogoutFullMessage::class.java)
         put(UpdateStatEncoder(), UpdateStatMessage::class.java)
         put(UpdateRunEnergyEncoder(), UpdateRunEnergyMessage::class.java)
         put(SetMapFlagEncoder(), SetMapFlagMessage::class.java)
-        put(UpdateInvFullEncoder(), UpdateInvFullMessage::class.java)
-        put(UpdateInvPartialEncoder(), UpdateInvPartialMessage::class.java)
         put(UpdateZonePartialFollowsEncoder(), UpdateZonePartialFollowsMessage::class.java)
         put(LodAddChangeEncoder(), LocAddChangeMessage::class.java)
         put(LocDelEncoder(), LocDelMessage::class.java)
@@ -72,7 +67,7 @@ class MessageEncoderSet {
         //put(MessagePrivateReceiverEncoder(), MessagePrivateReceiverMessage::class.java)
     }
 
-    private fun <T : Message> put(encoder: MessageEncoder<T>, message: Class<out T>) {
+    fun <T : Message> put(encoder: MessageEncoder<T>, message: Class<out T>) {
         encoders[message] = encoder
     }
 
