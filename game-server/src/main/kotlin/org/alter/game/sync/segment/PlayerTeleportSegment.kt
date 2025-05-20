@@ -35,7 +35,7 @@ class PlayerTeleportSegment(private val other: Player, private val encodeUpdateB
         /*
          * If the move is within a short radius, we want to save some bandwidth.
          */
-        if (Math.abs(diffX) <= Player.NORMAL_VIEW_DISTANCE && Math.abs(diffZ) <= Player.NORMAL_VIEW_DISTANCE) {
+        if (Math.abs(diffX) <= NORMAL_VIEW_DISTANCE && Math.abs(diffZ) <= NORMAL_VIEW_DISTANCE) {
             /*
              * Signal to the client that the difference in tiles are within
              * viewing distance.
@@ -60,5 +60,12 @@ class PlayerTeleportSegment(private val other: Player, private val encodeUpdateB
             buf.putBits(14, diffX and 0x3FFF)
             buf.putBits(14, diffZ and 0x3FFF)
         }
+    }
+
+    companion object {
+        /**
+         * How many tiles a player can 'see' at a time, normally.
+         */
+        private const val NORMAL_VIEW_DISTANCE = 15
     }
 }

@@ -17,17 +17,17 @@ class AddLocalNpcSegment(val player: Player, val npc: Npc, private val requiresB
         var dz = npc.tile.z - player.tile.z
 
         if (!largeScene) {
-            if (dx < Player.NORMAL_VIEW_DISTANCE) {
+            if (dx < NORMAL_VIEW_DISTANCE) {
                 dx += 32
             }
-            if (dz < Player.NORMAL_VIEW_DISTANCE) {
+            if (dz < NORMAL_VIEW_DISTANCE) {
                 dz += 32
             }
         } else {
-            if (dx < Player.LARGE_VIEW_DISTANCE) {
+            if (dx < LARGE_VIEW_DISTANCE) {
                 dx += 256
             }
-            if (dz < Player.LARGE_VIEW_DISTANCE) {
+            if (dz < LARGE_VIEW_DISTANCE) {
                 dz += 256
             }
         }
@@ -43,5 +43,17 @@ class AddLocalNpcSegment(val player: Player, val npc: Npc, private val requiresB
         buf.putBits(if (largeScene) 8 else 5, dx)
         buf.putBits(14, id)
         buf.putBits(3, facing.npcWalkValue)
+    }
+
+    companion object {
+        /**
+         * How many tiles a player can 'see' at a time, normally.
+         */
+        private const val NORMAL_VIEW_DISTANCE = 15
+
+        /**
+         * How many tiles a player can 'see' at a time when in a 'large' viewport.
+         */
+        private const val LARGE_VIEW_DISTANCE = 127
     }
 }

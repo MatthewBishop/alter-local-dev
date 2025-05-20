@@ -196,7 +196,7 @@ object PlayerSynchronizationTask : SynchronizationTask<Player> {
 
                 val tileUpdateSegment = if (oldTileHash == currTileHash) null else PlayerLocationHashSegment(oldTileHash, currTileHash)
 
-                segments.add(AddLocalPlayerSegment(other = nonLocal, locationSegment = tileUpdateSegment))
+                segments.add(AddLocalPlayerSegment(other_tile_x = nonLocal.tile.x, other_tile_z = nonLocal.tile.z, locationSegment = tileUpdateSegment))
                 segments.add(PlayerUpdateBlockSegment(other = nonLocal, newPlayer = true))
 
                 player.gpiInactivityFlags[index] = player.gpiInactivityFlags[index] or 0x2

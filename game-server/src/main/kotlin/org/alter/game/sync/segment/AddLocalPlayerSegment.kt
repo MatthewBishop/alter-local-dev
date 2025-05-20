@@ -1,13 +1,12 @@
 package org.alter.game.sync.segment
 
-import org.alter.game.model.entity.Player
 import org.alter.game.sync.SynchronizationSegment
 import gg.rsmod.net.packet.GamePacketBuilder
 
 /**
  * @author Tom <rspsmods@gmail.com>
  */
-class AddLocalPlayerSegment(private val other: Player, private val locationSegment: PlayerLocationHashSegment?) : SynchronizationSegment {
+class AddLocalPlayerSegment(private val other_tile_x: Int, private val other_tile_z: Int, private val locationSegment: PlayerLocationHashSegment?) : SynchronizationSegment {
 
     override fun encode(buf: GamePacketBuilder) {
         /*
@@ -32,8 +31,8 @@ class AddLocalPlayerSegment(private val other: Player, private val locationSegme
          */
         locationSegment?.encode(buf)
 
-        buf.putBits(13, other.tile.x and 0x1FFF)
-        buf.putBits(13, other.tile.z and 0x1FFF)
+        buf.putBits(13, other_tile_x and 0x1FFF)
+        buf.putBits(13, other_tile_z and 0x1FFF)
         buf.putBits(1, 1) // Requires block update
     }
 }
